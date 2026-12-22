@@ -31,7 +31,7 @@
     </form>
 
     <hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0">
-    <div class="card__title">🏖 {% translate "Dam olish kunlari" %}</div>
+    <h2 class="card__title">🏖 {% translate "Dam olish kunlari" %}</h2>
     {% if days_off %}
       <ul class="events" style="margin-bottom:1rem">
         {% for d in days_off %}<li><time>{{ d.start|date:"d.m" }}–{{ d.end|date:"d.m" }}</time><span>{{ d.note|default:"—" }}

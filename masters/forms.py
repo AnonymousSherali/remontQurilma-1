@@ -9,6 +9,7 @@ from django.db import transaction
 from django.utils.translation import gettext_lazy as _
 
 from otp import services as otp
+from config.security import ThrottleMessageMixin
 from otp.models import PhoneCode
 from payments.plans import PLAN_CHOICES
 from repair_service.phone import normalize_phone
@@ -176,7 +177,7 @@ class MasterRegistrationForm(MasterProfileForm):
         return master
 
 
-class PhoneLoginForm(AuthenticationForm):
+class PhoneLoginForm(ThrottleMessageMixin, AuthenticationForm):
     """Ustalar telefon raqami bilan kiradi (login = raqam raqamlari)."""
 
     username = forms.CharField(

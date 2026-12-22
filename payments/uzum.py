@@ -25,7 +25,7 @@ import time
 from urllib.parse import urlencode
 
 from django.conf import settings
-from django.db import transaction
+from django.db import IntegrityError, transaction
 from django.http import JsonResponse
 from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
@@ -87,11 +87,14 @@ def _authorized(request):
         login, _, password = base64.b64decode(header[6:]).decode().partition(':')
     except (binascii.Error, UnicodeDecodeError):
         return False
-    return hmac.compare_digest(login, settings.UZUM_LOGIN) and hmac.compare_digest(password, settings.UZUM_PASSWORD)
+    # bytes: ASCII bo'lmagan satrda compare_digest TypeError beradi
+    return (hmac.compare_digest(login.encode(), settings.UZUM_LOGIN.encode())
+            and hmac.compare_digest(password.encode(), settings.UZUM_PASSWORD.encode()))
 
 
 def _payable(body, lock=False):
-    key = (body.get('params') or {}).get(settings.UZUM_ACCOUNT_KEY)
+    params = body.get('params')
+    key = params.get(settings.UZUM_ACCOUNT_KEY) if isinstance(params, dict) else None
     payable = payables.resolve(key, lock=lock)
     if payable is None:
         raise UzumError(ERR_ACCOUNT)
@@ -134,10 +137,14 @@ def create(body):
         raise UzumError(ERR_AMOUNT)
     if amount != int(payable.amount) * 100:
         raise UzumError(ERR_AMOUNT)
-    payment = Payment.objects.create(
-        provider=Payment.PROVIDER_UZUM, provider_id=str(trans_id), amount=payable.amount,
-        provider_time=_now_ms(), **payable.fk,
-    )
+    try:
+        with transaction.atomic():
+            payment = Payment.objects.create(
+                provider=Payment.PROVIDER_UZUM, provider_id=str(trans_id), amount=payable.amount,
+                provider_time=_now_ms(), **payable.fk,
+            )
+    except IntegrityError:       # xuddi shu transId parallel so'rovda yaratildi
+        raise UzumError(ERR_TRANS_EXISTS)
     return {'transId': trans_id, 'status': 'CREATED', 'transTime': payment.provider_time,
             'data': _data(payable), 'amount': amount}
 
@@ -206,6 +213,8 @@ def endpoint(request, operation):
     try:
         body = json.loads(request.body or b'{}')
     except ValueError:
+        return _fail(ERR_JSON)
+    if not isinstance(body, dict):
         return _fail(ERR_JSON)
     service_id = body.get('serviceId')
     if str(service_id) != str(settings.UZUM_SERVICE_ID) or not settings.UZUM_SERVICE_ID:

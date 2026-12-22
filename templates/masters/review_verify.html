@@ -8,7 +8,7 @@
 <div class="container auth-wrap">
   <div class="card card--raised auth-card">
     <h1 style="font-size:1.5rem">{% translate "Natijani tasdiqlash va baholash" %}</h1>
-    <p class="muted">{% translate "Tasdiqlaganingizdan keyin usta to'lovni oladi. Shuning uchun avval raqamingizni tasdiqlang." %}</p>
+    <p class="muted">{% if needs_confirm %}{% translate "Tasdiqlaganingizdan keyin usta to'lovni oladi. Shuning uchun avval raqamingizni tasdiqlang." %}{% else %}{% translate "Baho haqiqiy bo'lishi uchun avval raqamingizni SMS kod bilan tasdiqlang." %}{% endif %}</p>
     {% include "partials/otp_gate.html" with phone=order.phone purpose="login" reload=True %}
     <p class="small" style="margin-top:1rem"><a href="{{ order.get_customer_url }}">← {% translate "Buyurtma sahifasi" %}</a></p>
   </div>

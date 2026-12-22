@@ -16,8 +16,12 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import transaction
+from django.db.models import OuterRef, Subquery
 from django.utils import timezone
 from django.utils.translation import gettext as _
+from django.utils.translation import override
+
+from repair_service.models import OrderEvent
 
 from . import tariffs
 from .models import Milestone, Payment, Quote
@@ -93,8 +97,10 @@ def approve_quote(order, version=None):
     order.milestones.filter(state=Milestone.STATE_PENDING).delete()
     fee = tariffs.fee_percent_for(order.master)  # PRO ustalar uchun pasaytirilgan
     for position, (amount, title, release_status) in enumerate(split_amount(quote.amount, quote.plan), start=1):
+        with override(settings.LANGUAGE_CODE):   # nom o'zbekcha saqlanadi, ko'rsatishda tarjima qilinadi (Milestone.label)
+            title = str(title)
         Milestone.objects.create(
-            order=order, position=position, title=str(title), amount=amount,
+            order=order, position=position, title=title, amount=amount,
             release_status=release_status, fee_percent=fee,
         )
     from .promos import distribute
@@ -102,8 +108,9 @@ def approve_quote(order, version=None):
     return quote
 
 
+@transaction.atomic
 def reject_quote(order):
-    quote = order.quote
+    quote = Quote.objects.select_for_update().get(order=order)   # tasdiqlash bilan bir vaqtda bosilsa
     if quote.status != Quote.STATUS_PROPOSED:
         raise PaymentError(_('Bu taklif allaqachon ko\'rib chiqilgan'))
     quote.status = Quote.STATUS_REJECTED
@@ -188,12 +195,12 @@ def auto_release(now=None):
     now = now or timezone.now()
     hours = getattr(settings, 'AUTO_RELEASE_HOURS', 48)
     released = []
-    for milestone in Milestone.objects.filter(state=Milestone.STATE_HELD).select_related('order'):
-        reached_at = (
-            milestone.order.events.filter(status=milestone.release_status).order_by('created_at')
-            .values_list('created_at', flat=True).first()
-        )
-        if reached_at and now - reached_at >= timedelta(hours=hours) and releasable(milestone):
+    reached_at = OrderEvent.objects.filter(order=OuterRef('order'), status=OuterRef('release_status')).order_by(
+        'created_at').values('created_at')[:1]
+    due = (Milestone.objects.filter(state=Milestone.STATE_HELD).annotate(reached_at=Subquery(reached_at))
+           .filter(reached_at__lte=now - timedelta(hours=hours)).select_related('order'))
+    for milestone in due:
+        if releasable(milestone):
             released.append(release(milestone))
     return released
 

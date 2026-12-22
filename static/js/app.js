@@ -59,6 +59,16 @@
   }
   window.toast = toast;
 
+  // ---------------- Tasdiq so'rash, chop etish, qayta yuklash (CSP: inline onclick yo'q) ----------------
+  document.addEventListener('submit', function (e) {
+    var question = e.target.getAttribute('data-confirm');
+    if (question && !window.confirm(question)) { e.preventDefault(); e.stopImmediatePropagation(); }
+  }, true);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-print]')) { window.print(); }
+    if (e.target.closest('[data-reload-page]')) { window.location.reload(); }
+  });
+
   // ---------------- Mobil menyu ----------------
   var toggle = document.querySelector('.nav__toggle');
   var links = document.querySelector('.nav__links');
@@ -591,9 +601,11 @@
     });
   }
 
-  if (document.querySelector('[data-map], [data-map-picker]') && window.TS_MAPS_URL) {
+  if (document.querySelector('[data-map], [data-map-picker]')) {
+    var root = document.documentElement;
     var s = document.createElement('script');
-    s.src = window.TS_MAPS_URL;
+    s.src = 'https://api-maps.yandex.ru/2.1/?lang=' + (root.lang === 'ru' ? 'ru_RU' : 'uz_UZ') +
+      (root.dataset.mapsKey ? '&apikey=' + encodeURIComponent(root.dataset.mapsKey) : '');
     s.async = true;
     s.onload = function () { if (window.ymaps) { ymaps.ready(initMaps); } };
     document.head.appendChild(s);

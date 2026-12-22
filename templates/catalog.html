@@ -55,7 +55,7 @@
 
     <aside class="layout-split__aside layout-split__aside--after" id="ariza">
       <div class="card card--raised">
-        <div class="card__title">{% if selected %}{% translate "Buyurtma berish" %}{% else %}{% translate "Ariza qoldirish" %}{% endif %}</div>
+        <h2 class="card__title">{% if selected %}{% translate "Buyurtma berish" %}{% else %}{% translate "Ariza qoldirish" %}{% endif %}</h2>
         {% if not selected %}<p class="muted small" style="margin-top:-.5rem">{% translate "Ro'yxatdan xizmatni tanlang yoki muammoni yozing." %}</p>{% endif %}
         {% include "partials/request_form.html" with form=form show_category=True prefix="cat-" selected=selected %}
       </div>

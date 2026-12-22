@@ -15,6 +15,8 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.db import transaction
+from django.db.models import F, OuterRef, Subquery
+from django.db.models.functions import Coalesce
 from django.utils import timezone
 from django.utils.translation import gettext as _
 from django.utils.translation import gettext_lazy
@@ -109,7 +111,7 @@ def apply(order, actor, action, note='', recorded_as=None):
     # Eskrou: bosqichga tegishli qism to'lanmaguncha o'tib bo'lmaydi
     unpaid = payments.unfunded_for(order, target)
     if unpaid:
-        names = ', '.join(m.title for m in unpaid)
+        names = ', '.join(m.label for m in unpaid)
         if actor == CUSTOMER:
             raise WorkflowError(_('Avval to\'lang: %(names)s') % {'names': names})
         raise WorkflowError(_("Mijoz hali to'lamagan: %(names)s. To'lovdan keyin davom eting.") % {'names': names})
@@ -181,13 +183,12 @@ def auto_confirm(now=None):
     now = now or timezone.now()
     hours = getattr(settings, 'AUTO_CONFIRM_HOURS', 72)
     done = []
-    for order in SR.objects.filter(status=SR.STATUS_COMPLETED):
-        completed_at = (
-            order.events.filter(status=SR.STATUS_COMPLETED).order_by('-created_at')
-            .values_list('created_at', flat=True).first()
-        ) or order.updated_at
-        if now - completed_at < timedelta(hours=hours):
-            continue
+    completed_at = OrderEvent.objects.filter(order=OuterRef('pk'), status=SR.STATUS_COMPLETED).order_by(
+        '-created_at').values('created_at')[:1]
+    due = (SR.objects.filter(status=SR.STATUS_COMPLETED)
+           .annotate(completed_at=Coalesce(Subquery(completed_at), F('updated_at')))
+           .filter(completed_at__lte=now - timedelta(hours=hours)))
+    for order in due:
         try:
             apply(order, CUSTOMER, 'confirm', recorded_as=SYSTEM,
                   note=_('Avtomatik: mijoz %(h)s soat ichida javob bermadi') % {'h': hours})

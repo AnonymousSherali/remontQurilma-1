@@ -1,10 +1,10 @@
 {% load i18n humanize %}
 {# Kafolat bloki. Kontekst: warranty, order, side ("customer" | "master"), can_act #}
 <section class="card" id="kafolat">
-  <div class="card__title">🛡 {% translate "Kafolat" %}
+  <h2 class="card__title">🛡 {% translate "Kafolat" %}
     {% if warranty.live %}<span class="badge badge--ok">{% blocktranslate with d=warranty.until|date:"d.m.Y" %}{{ d }} gacha{% endblocktranslate %}</span>
     {% elif warranty.until %}<span class="badge">{% translate "muddati tugagan" %}</span>{% endif %}
-  </div>
+  </h2>
   {% if side == "customer" %}
     <p class="muted small" style="margin-top:0">{% blocktranslate with n=warranty.days %}Bajarilgan ishga {{ n }} kun kafolat. Shu muddatda o'sha muammo qaytalansa, usta bepul tuzatib beradi.{% endblocktranslate %}</p>
   {% else %}

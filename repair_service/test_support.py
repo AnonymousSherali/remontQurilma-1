@@ -40,7 +40,7 @@ class SupportTests(TestCase):
         self.assertContains(operator.get(reverse('admin_support')), 'Aziz')
         operator.post(reverse('admin_support_thread', args=[thread.pk]), {'text': '150 000 so\'mdan'})
         self.assertIn('/yordam/', ConsoleBackend.sent[-1][1])
-        self.assertEqual(support.unanswered(), [])
+        self.assertEqual(list(support.unanswered()), [])
         fresh = self.client.get(self.url, {'after': data['messages'][0]['id']}, **AJAX).json()['messages']
         self.assertEqual(fresh[-1]['sender'], 'Operator')
         self.assertContains(self.client.get('/'), "150 000 so")                # vidjetda tarix ko'rinadi

@@ -138,7 +138,7 @@ class ServiceRequestAdmin(ModelAdmin):
         if obj.master_id and 'master' in form.changed_data:
             transaction.on_commit(lambda: notify_master_new_order(obj))
 
-    @action(description="Tanlanganlarni bekor qilish", icon='cancel')
+    @action(permissions=['change'], description="Tanlanganlarni bekor qilish", icon='cancel')
     def mark_cancelled(self, request, queryset):
         count = 0
         for order in queryset.exclude(status__in=[ServiceRequest.STATUS_CONFIRMED, ServiceRequest.STATUS_CANCELLED]):
@@ -345,7 +345,7 @@ class CampaignAdmin(ModelAdmin):
         return format_html('<pre style="white-space:pre-wrap">{}</pre>',
                            marketing.compose(obj, 'uz', 'https://…/obuna/bekor/…'))
 
-    @action(description='Rejalashtirish (yuborishni boshlash)', icon='send')
+    @action(permissions=['change'], description='Rejalashtirish (yuborishni boshlash)', icon='send')
     def schedule(self, request, queryset):
         from django.utils import timezone
         count = 0
@@ -357,7 +357,7 @@ class CampaignAdmin(ModelAdmin):
         messages.success(request, f"{count} ta xabarnoma navbatga qo'yildi. Cron (process_orders) "
                                   "har soatda partiyalab yuboradi, faqat ruxsat etilgan soatlarda.")
 
-    @action(description='Bekor qilish', icon='cancel')
+    @action(permissions=['change'], description='Bekor qilish', icon='cancel')
     def cancel(self, request, queryset):
         updated = queryset.exclude(status=Campaign.STATUS_DONE).update(status=Campaign.STATUS_CANCELLED)
         messages.info(request, f'{updated} ta xabarnoma bekor qilindi.')

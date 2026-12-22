@@ -157,7 +157,7 @@ def milestone_release(request, token, milestone_id):
         messages.error(request, str(error))
     else:
         workflow.record(order, order.status, workflow.CUSTOMER,
-                        note=_("To'lov chiqarildi: %(t)s") % {'t': milestone.title})
+                        note=_("To'lov chiqarildi: %(t)s") % {'t': milestone.label})
         messages.success(request, _("Mablag' ustaga chiqarildi. Rahmat!"))
     return redirect(order.get_customer_url())
 
@@ -349,10 +349,10 @@ def reorder(request, token):
         }
         form = ServiceRequestForm(data)
         if form.is_valid():
-            new = create_order(form, note=_('Qayta chaqiruv: #%(id)s') % {'id': order.pk})
+            # Telegram'da kuzatayotgan bo'lsa — yangi buyurtma ham o'sha chatga (SMS o'rniga)
+            new = create_order(form, note=_('Qayta chaqiruv: #%(id)s') % {'id': order.pk},
+                               telegram_chat_id=order.telegram_chat_id)
             ServiceRequest.objects.filter(pk=new.pk).update(source='qayta', medium='reorder')
-            if order.telegram_chat_id:   # Telegram'da kuzatayotgan bo'lsa — yangi buyurtma ham o'sha chatga
-                ServiceRequest.objects.filter(pk=new.pk).update(telegram_chat_id=order.telegram_chat_id)
             messages.success(request, _("Buyurtma %(name)sga yuborildi. Usta tez orada bog'lanadi.") % {
                 'name': master.full_name})
             return redirect(new.get_customer_url())

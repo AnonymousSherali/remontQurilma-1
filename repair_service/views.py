@@ -1,15 +1,15 @@
 import logging
 
 from django.conf import settings
-from django.core.cache import cache
 from django.db import transaction
-from django.db.models import Avg, Count, ExpressionWrapper, F, FloatField, Q
+from django.db.models import Avg, Count, ExpressionWrapper, F, FloatField, Q, prefetch_related_objects
 from django.http import JsonResponse
 from django.shortcuts import render
 from django.utils.translation import get_language
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
 
+from config.security import client_ip, hit
 from masters.locations import DISTRICT_CHOICES
 from masters.models import Category, Master, Review
 
@@ -38,10 +38,9 @@ def _landing_context(promo=''):
         .annotate(masters_total=Count('masters', filter=Q(masters__is_verified=True), distinct=True))
     )
     public_masters = Master.objects.public()
-    top_masters = sorted(
-        public_masters.filter(is_available=True).prefetch_related('categories'),
-        key=lambda m: (not m.is_promoted, -m.ranking_score),
-    )[:6]
+    top_masters = sorted(public_masters.filter(is_available=True),
+                         key=lambda m: (not m.is_promoted, -m.ranking_score))[:6]
+    prefetch_related_objects(top_masters, 'categories', 'days_off')   # faqat ko'rsatiladigan 6 tasi uchun
 
     # Raqamlar bazadan olinadi — "50 000 ta mashina ta'mirladik" kabi tekshirib
     # bo'lmaydigan da'volar o'rniga haqiqiy ko'rsatkichlar.
@@ -86,26 +85,21 @@ def index(request):
 
 
 def _client_ip(request):
-    # Nginx orqasida bo'lsa, X-Real-IP ni ishonchli proksi qo'yadi.
-    # X-Forwarded-For'ni to'g'ridan-to'g'ri ishlatmaymiz: uni mijoz soxtalashtira oladi.
-    return request.META.get('HTTP_X_REAL_IP') or request.META.get('REMOTE_ADDR', '')
+    return client_ip(request)
 
 
 def _rate_limited(request):
     """Bitta IP'dan 10 daqiqada ko'pi bilan N ta ariza (spamdan himoya)."""
     limit = getattr(settings, 'REQUEST_RATE_LIMIT', 5)
     key = f'submit-rate:{_client_ip(request)}'
-    count = cache.get(key, 0)
-    if count >= limit:
-        return True
-    cache.set(key, count + 1, timeout=600)
-    return False
+    return hit(key, 600) > limit
 
 
-def create_order(form, note=''):
+def create_order(form, note='', telegram_chat_id=None):
     """Tekshirilgan formadan buyurtma yaratadi va xabarnomalarni navbatga qo'yadi (ariza va qayta chaqirish)."""
     service_request = form.save(commit=False)
     service_request.language = get_language() or settings.LANGUAGE_CODE
+    service_request.telegram_chat_id = telegram_chat_id
     service_request.save()
     workflow.record(service_request, ServiceRequest.STATUS_NEW, workflow.CUSTOMER, note=note)
     code = form.cleaned_data.get('promo_code')

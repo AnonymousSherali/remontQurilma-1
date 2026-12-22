@@ -1,7 +1,7 @@
 {% load i18n %}
 {# Yozishma. Kontekst: chat {messages, can_send, locked}, chat_url, side ("customer" | "master") #}
 <section class="card" id="chat">
-  <div class="card__title">💬 {% if side == "customer" %}{% translate "Usta bilan yozishma" %}{% else %}{% translate "Mijoz bilan yozishma" %}{% endif %}</div>
+  <h2 class="card__title">💬 {% if side == "customer" %}{% translate "Usta bilan yozishma" %}{% else %}{% translate "Mijoz bilan yozishma" %}{% endif %}</h2>
   {% if chat.locked %}
     <p class="muted small" style="margin:0">{% translate "Yozishmani ko'rish va xabar yozish uchun yuqorida telefon raqamingizni tasdiqlang." %}</p>
   {% else %}

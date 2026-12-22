@@ -1,7 +1,7 @@
 {% load i18n %}
 {# NPS: «Bizni do'stingizga tavsiya qilasizmi?» Kontekst: order, next (ixtiyoriy) #}
 <section class="card nps" id="nps">
-  <div class="card__title">💬 {% translate "Bizni do'stingizga tavsiya qilasizmi?" %}</div>
+  <h2 class="card__title">💬 {% translate "Bizni do'stingizga tavsiya qilasizmi?" %}</h2>
   <form method="post" action="{% url 'repair_service:nps_submit' order.review_token %}" class="form">{% csrf_token %}
     {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
     <div class="nps__scale" role="radiogroup" aria-label="{% translate '0 — hech qachon, 10 — albatta' %}">

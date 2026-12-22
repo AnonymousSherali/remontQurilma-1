@@ -50,6 +50,11 @@ def pending():
     return result
 
 
+def pending_masters_count():
+    """Yon menyudagi son uchun — butun ro'yxatni tuzmasdan."""
+    return _pending_milestones().order_by().values('order__master_id').distinct().count()
+
+
 def totals(rows):
     return {key: sum((r[key] for r in rows), 0) for key in ('gross', 'fee', 'amount', 'count')}
 

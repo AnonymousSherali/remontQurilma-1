@@ -44,6 +44,9 @@ class MilestoneAdmin(ModelAdmin):
     def has_add_permission(self, request):
         return False
 
+    def has_delete_permission(self, request, obj=None):
+        return False   # moliyaviy yozuv — o'chirilmaydi
+
     @display(description='Holat', label=STATE_COLORS)
     def state_badge(self, obj):
         return obj.get_state_display()
@@ -52,7 +55,7 @@ class MilestoneAdmin(ModelAdmin):
     def master_amount_display(self, obj):
         return f'{obj.master_amount:,.0f}'.replace(',', ' ')
 
-    @action(description="Ustaning kartasiga o'tkazildi deb belgilash", icon='account_balance')
+    @action(permissions=['change'], description="Ustaning kartasiga o'tkazildi deb belgilash", icon='account_balance')
     def mark_paid_out(self, request, queryset):
         masters = set(queryset.filter(state=Milestone.STATE_RELEASED, paid_out_at__isnull=True,
                                       order__master__isnull=False).values_list('order__master_id', flat=True))
@@ -82,7 +85,8 @@ class QuoteAdmin(ModelAdmin):
     list_display = ['order', 'amount', 'plan', 'status', 'proposed_at', 'decided_at']
     list_filter = ['status', 'plan']
     search_fields = ['order__id', 'order__name', 'order__phone']
-    readonly_fields = ['order', 'proposed_at', 'decided_at']
+    # Holat qo'lda «tasdiqlandi» qilinsa to'lov bosqichlari yaratilmay qoladi — faqat mijoz qarori orqali
+    readonly_fields = ['order', 'status', 'proposed_at', 'decided_at']
 
     def get_readonly_fields(self, request, obj=None):
         # Tasdiqlangan narx asosida bosqichlar yaratilgan — o'zgartirish pulni buzadi
@@ -99,7 +103,7 @@ class PaymentAdmin(ModelAdmin):
     search_fields = ['provider_id', 'milestone__order__id', 'milestone__order__company_inn']
     actions = ['confirm_bank_transfer']
 
-    @action(description="Bank o'tkazmasi tushdi — bosqichni to'langan qilish", icon='account_balance')
+    @action(permissions=['confirm_bank'], description="Bank o'tkazmasi tushdi — bosqichni to'langan qilish", icon='account_balance')
     def confirm_bank_transfer(self, request, queryset):
         from repair_service.business import confirm_transfer
         rows = list(queryset.filter(provider=Payment.PROVIDER_BANK, state=Payment.STATE_CREATED))
@@ -114,7 +118,13 @@ class PaymentAdmin(ModelAdmin):
         return False
 
     def has_change_permission(self, request, obj=None):
-        return False
+        return False   # to'lov yozuvi qo'lda tahrirlanmaydi
+
+    def has_delete_permission(self, request, obj=None):
+        return False   # moliyaviy yozuv — o'chirilmaydi
+
+    def has_confirm_bank_permission(self, request):
+        return request.user.has_perm('payments.change_payment')
 
 
 @admin.register(Purchase)
@@ -128,7 +138,7 @@ class PurchaseAdmin(ModelAdmin):
     readonly_fields = ['status', 'paid_at', 'created_at']
     actions = ['activate_manually']
 
-    @action(description="Qo'lda faollashtirish (to'lov saytdan tashqarida olingan)", icon='task_alt')
+    @action(permissions=['change'], description="Qo'lda faollashtirish (to'lov saytdan tashqarida olingan)", icon='task_alt')
     def activate_manually(self, request, queryset):
         count = 0
         for purchase in queryset.filter(status=Purchase.STATUS_PENDING):
@@ -166,7 +176,7 @@ class PayoutAdmin(ModelAdmin):
     def status_badge(self, obj):
         return obj.get_status_display()
 
-    @action(description="O'tkazildi deb belgilash (ustaga xabar boradi)", icon='task_alt')
+    @action(permissions=['change'], description="O'tkazildi deb belgilash (ustaga xabar boradi)", icon='task_alt')
     def confirm_paid(self, request, queryset):
         count = 0
         for payout in queryset.exclude(status=Payout.STATUS_PAID):
@@ -174,7 +184,7 @@ class PayoutAdmin(ModelAdmin):
             count += 1
         messages.success(request, f"{count} ta o'tkazma tasdiqlandi, ustalarga xabar yuborildi.")
 
-    @action(description="Tayyorlanganni bekor qilish (keyingi haftaga)", icon='undo')
+    @action(permissions=['change'], description="Tayyorlanganni bekor qilish (keyingi haftaga)", icon='undo')
     def cancel_prepared(self, request, queryset):
         count = sum(1 for payout in queryset if payouts.cancel_prepared(payout))
         messages.info(request, f"{count} ta tayyorlangan o'tkazma bekor qilindi — summa yana «to'lanishi kerak».")
@@ -240,7 +250,7 @@ class PayoutAdmin(ModelAdmin):
     def orders(self, obj):
         return ', '.join(f'#{m.order_id} ({m.title})' for m in obj.milestones.all()) or '—'
 
-    @action(description="Tanlanganlarni Excel'ga yuklash", icon='download')
+    @action(permissions=['view'], description="Tanlanganlarni Excel'ga yuklash", icon='download')
     def export_xlsx(self, request, queryset):
         return _xlsx_response(payouts.history_xlsx(queryset), 'otkazmalar')
 
@@ -346,7 +356,7 @@ class RefundAdmin(ModelAdmin):
     def how_to(self, obj):
         return refunds.instructions(obj)
 
-    @action(description="Qaytarildi deb belgilash (kabinetdan qo'lda qaytarilgan)", icon='task_alt')
+    @action(permissions=['change'], description="Qaytarildi deb belgilash (kabinetdan qo'lda qaytarilgan)", icon='task_alt')
     def mark_done(self, request, queryset):
         count = 0
         for refund in queryset.exclude(status=Refund.STATUS_DONE):
@@ -354,7 +364,7 @@ class RefundAdmin(ModelAdmin):
             count += 1
         messages.success(request, f'{count} ta qaytarish yopildi, mijozlarga xabar yuborildi.')
 
-    @action(description='Click orqali qaytarish (API)', icon='undo')
+    @action(permissions=['change'], description='Click orqali qaytarish (API)', icon='undo')
     def retry_click(self, request, queryset):
         from django.conf import settings
         if not settings.CLICK_SECRET_KEY:

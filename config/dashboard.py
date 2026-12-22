@@ -12,6 +12,10 @@ from repair_service.models import ServiceRequest
 
 
 def dashboard_callback(request, context):
+    # Mijoz va usta ma'lumotlari faqat tegishli huquqi bor xodimga
+    can_orders = request.user.has_perm('repair_service.view_servicerequest')
+    can_masters = request.user.has_perm('masters.view_master')
+    can_reviews = request.user.has_perm('masters.view_review')
     now = timezone.now()
     # Toshkent vaqti bo'yicha kun boshi (UTC emas, aks holda 00:00–05:00 arizalari kechagi kunga tushadi)
     today = timezone.localtime(now).replace(hour=0, minute=0, second=0, microsecond=0)
@@ -37,37 +41,40 @@ def dashboard_callback(request, context):
     for d in days:
         d['percent'] = round(d['count'] / peak * 100)
 
-    variants = {'new': 'info', 'in_progress': 'warning', 'completed': 'success', 'cancelled': 'danger'}
-    latest = list(requests.select_related('master', 'category')[:8])
+    variants = {'new': 'info', 'accepted': 'warning', 'arrived': 'warning', 'in_progress': 'warning',
+                'completed': 'success', 'confirmed': 'success', 'cancelled': 'danger', 'disputed': 'danger'}
+    latest = list(requests.select_related('master', 'category')[:8]) if can_orders else []
     for item in latest:
         item.status_variant = variants.get(item.status, 'default')
 
-    context.update({
-        'kpis': [
-            {
+    kpis = [
+            can_orders and {
                 'title': 'Yangi arizalar', 'value': new_count, 'icon': 'inbox',
                 'footer': f'{unassigned} tasiga usta biriktirilmagan',
                 'href': reverse('admin:repair_service_servicerequest_changelist') + '?status__exact=new',
             },
-            {
+            can_orders and {
                 'title': 'Bugun kelgan', 'value': requests.filter(created_at__gte=today).count(), 'icon': 'today',
                 'footer': f"So'nggi 7 kunda: {requests.filter(created_at__gte=week_ago).count()}",
                 'href': reverse('admin:repair_service_servicerequest_changelist'),
             },
-            {
+            can_masters and {
                 'title': 'Tasdiq kutayotgan ustalar', 'value': pending_masters.count(), 'icon': 'person_alert',
                 'footer': f"Jami tasdiqlangan: {Master.objects.filter(is_verified=True).count()}",
                 'href': reverse('admin:masters_master_changelist') + '?is_verified__exact=0',
             },
-            {
+            can_reviews and {
                 'title': 'Baholar (7 kun)', 'value': Review.objects.filter(created_at__gte=week_ago).count(),
                 'icon': 'star', 'footer': f'Jami: {Review.objects.count()}',
                 'href': reverse('admin:masters_review_changelist'),
             },
-        ],
+    ]
+    context.update({
+        'kpis': [k for k in kpis if k],
+        'can_orders': can_orders, 'can_masters': can_masters,
         'chart_days': days,
         'latest_requests': latest,
-        'pending_masters': pending_masters.prefetch_related('categories')[:6],
+        'pending_masters': pending_masters.prefetch_related('categories')[:6] if can_masters else [],
     })
     return context
 
@@ -91,7 +98,7 @@ def badge_escalated_claims(request):
 def badge_pending_payouts(request):
     """Hisob-kitob kutayotgan ustalar soni."""
     from payments import payouts
-    return str(len(payouts.pending()))
+    return str(payouts.pending_masters_count())
 
 
 def badge_disputes(request):
@@ -105,4 +112,5 @@ def badge_refunds(request):
 
 def badge_support(request):
     from repair_service.support import unanswered
-    return str(len(unanswered()))
+    return str(unanswered().count())
+

@@ -34,3 +34,6 @@ build/
 private_media/
 .env
 e2e/artifacts/
+
+# Zaxira nusxalari (shaxsiy maʼlumot bor)
+/backups/

@@ -21,6 +21,9 @@ def weekday_names():
 
 def is_day_off(master, day=None):
     day = day or timezone.localdate()
+    # Ro'yxat sahifalarida prefetch qilingan bo'ladi — har usta uchun alohida so'rov ketmaydi
+    if 'days_off' in getattr(master, '_prefetched_objects_cache', {}):
+        return any(off.start <= day <= off.end for off in master.days_off.all())
     return master.days_off.filter(start__lte=day, end__gte=day).exists()
 
 

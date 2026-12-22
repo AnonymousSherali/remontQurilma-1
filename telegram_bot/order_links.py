@@ -35,4 +35,4 @@ def parse(param, now=None):
     now = int(now if now is not None else time.time())
     if not 0 <= now - ts <= TTL_SECONDS:
         return None
-    return order_id if hmac.compare_digest(signature, _sign(order_id, ts)) else None
+    return order_id if hmac.compare_digest(signature.encode(), _sign(order_id, ts).encode()) else None

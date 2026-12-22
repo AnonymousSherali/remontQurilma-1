@@ -40,12 +40,12 @@
         {% with sched=master|work_summary %}{% if sched %}<div><div class="muted small">{% translate "Ish vaqti" %}</div><strong>{{ sched }}</strong>{% with ws=master|work_status %}{% if ws %}<div class="work-status small">🌙 {{ ws }}</div>{% endif %}{% endwith %}</div>{% endif %}{% endwith %}
         <div><div class="muted small">{% translate "Xizmat radiusi" %}</div><strong>{% blocktranslate with r=master.service_radius_km %}{{ r }} km gacha boradi{% endblocktranslate %}</strong></div>
       </div>
-      {% if master.bio %}<hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0"><h3>{% translate "Usta haqida" %}</h3><p style="white-space:pre-line">{{ master.bio }}</p>{% endif %}
+      {% if master.bio %}<hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0"><h2 class="card__title">{% translate "Usta haqida" %}</h2><p style="white-space:pre-line">{{ master.bio }}</p>{% endif %}
     </section>
 
     {% if master.reviews_count %}
     <section class="card">
-      <div class="card__title">{% translate "Mezonlar bo'yicha baho" %}</div>
+      <h2 class="card__title">{% translate "Mezonlar bo'yicha baho" %}</h2>
       <div class="criteria">
         {% for label, value in criteria %}
         <div class="criterion">
@@ -60,7 +60,7 @@
 
     {% if portfolio %}
     <section class="card" id="ishlar">
-      <div class="card__title">{% translate "Bajarilgan ishlar" %}</div>
+      <h2 class="card__title">{% translate "Bajarilgan ishlar" %}</h2>
       <div class="portfolio">
         {% for work in portfolio %}
         <article class="work">
@@ -80,7 +80,7 @@
 
     {% if prices %}
     <section class="card">
-      <div class="results-bar" style="margin:0 0 .5rem"><div class="card__title" style="margin:0">{% translate "Narxlar" %}</div>
+      <div class="results-bar" style="margin:0 0 .5rem"><h2 class="card__title" style="margin:0">{% translate "Narxlar" %}</h2>
         <a class="small" href="{% url 'repair_service:catalog' %}{% if master.categories.first %}?category={{ master.categories.first.slug }}{% endif %}">{% translate "To'liq katalog" %} →</a></div>
       <table class="price-table"><tbody>
         {% for item in prices %}<tr><td>{{ item|tr:"name" }}</td><td>{% include "partials/price.html" %}</td></tr>{% endfor %}
@@ -90,7 +90,7 @@
     {% endif %}
 
     <section class="card" id="baholar">
-      <div class="card__title">{% translate "Mijozlar baholari" %} {% if master.reviews_count %}<span class="muted" style="font-weight:600">({{ master.reviews_count }})</span>{% endif %}</div>
+      <h2 class="card__title">{% translate "Mijozlar baholari" %} {% if master.reviews_count %}<span class="muted" style="font-weight:600">({{ master.reviews_count }})</span>{% endif %}</h2>
       {% for review in reviews %}
         <article class="review-item">
           <div class="review-item__head">
@@ -120,15 +120,15 @@
   <aside class="profile__aside" id="ariza">
     <div class="card card--raised">
       {% if is_owner %}
-        <div class="card__title">{% translate "Bu sizning profilingiz" %}</div>
+        <h2 class="card__title">{% translate "Bu sizning profilingiz" %}</h2>
         <p class="muted">{% translate "Mijozlar shu sahifadan sizga ariza qoldiradi." %}</p>
         <a class="btn btn--primary btn--block" href="{% url 'masters:profile_edit' %}">{% translate "Profilni tahrirlash" %}</a>
       {% elif not master.is_available %}
-        <div class="card__title">{% translate "Usta hozir band" %}</div>
+        <h2 class="card__title">{% translate "Usta hozir band" %}</h2>
         <p class="muted">{% translate "Usta vaqtincha yangi buyurtma qabul qilmayapti." %}</p>
         <a class="btn btn--primary btn--block" href="{% url 'masters:list' %}{% if master.categories.first %}?category={{ master.categories.first.slug }}{% endif %}">{% translate "Boshqa ustani topish" %}</a>
       {% else %}
-        <div class="card__title">{% translate "Ustani chaqirish" %}</div>
+        <h2 class="card__title">{% translate "Ustani chaqirish" %}</h2>
         {% translate "Arizani ustaga yuborish" as send_label %}
         {% include "partials/request_form.html" with form=form show_category=True prefix="m-" button=send_label %}
       {% endif %}

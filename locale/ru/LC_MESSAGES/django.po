@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-27 08:50+0500\n"
+"POT-Creation-Date: 2026-12-22 18:26+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,6 +17,14 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
+
+#: config/security.py:76
+msgid ""
+"Juda ko'p xato urinish. 15 daqiqadan keyin qayta urinib ko'ring yoki parolni"
+" tiklang."
+msgstr ""
+"Слишком много неудачных попыток. Повторите через 15 минут или восстановите "
+"пароль."
 
 #: masters/documents.py:45 masters/documents.py:62
 msgid "Hujjatlar allaqachon yuborilgan."
@@ -73,103 +81,103 @@ msgstr "У вас %(n)s активных заказов — сначала за�
 msgid "Lentadan olindi"
 msgstr "Взят из ленты"
 
-#: masters/forms.py:32
+#: masters/forms.py:33
 msgid "Karta raqami (Uzcard / Humo)"
 msgstr "Номер карты (Uzcard / Humo)"
 
-#: masters/forms.py:33
+#: masters/forms.py:34
 msgid "16 xonali raqam. Saytda ko'rinmaydi — faqat pul o'tkazish uchun."
 msgstr "16-значный номер. На сайте не показывается — только для выплат."
 
-#: masters/forms.py:37 masters/forms.py:84 templates/index.html:35
+#: masters/forms.py:38 masters/forms.py:85 templates/index.html:35
 #: templates/index.html:37 templates/masters/list.html:33
 #: templates/partials/request_form.html:65
 #: templates/partials/request_form.html:67
 msgid "Tuman yoki shahar"
 msgstr "Район или город"
 
-#: masters/forms.py:38
+#: masters/forms.py:39
 msgid "Joylashuvni aniqlay olmasangiz, tuman yoki shaharni tanlang."
 msgstr "Если не удаётся определить местоположение, выберите район или город."
 
-#: masters/forms.py:51
+#: masters/forms.py:52
 msgid ""
 "Masalan: 8 yillik tajriba, Bosch va Samsung servis markazida ishlaganman..."
 msgstr "Например: опыт 8 лет, работал в сервисном центре Bosch и Samsung..."
 
-#: masters/forms.py:53
+#: masters/forms.py:54
 msgid "Masalan: Chilonzor, 9-kvartal"
 msgstr "Например: Чиланзар, 9-й квартал"
 
-#: masters/forms.py:56
+#: masters/forms.py:57
 msgid "Ism familiya"
 msgstr "Имя и фамилия"
 
-#: masters/forms.py:56 templates/catalog.html:18 templates/index.html:52
+#: masters/forms.py:57 templates/catalog.html:18 templates/index.html:52
 msgid "Yo'nalishlar"
 msgstr "Направления"
 
-#: masters/forms.py:56
+#: masters/forms.py:57
 msgid "Tajriba (yil)"
 msgstr "Опыт (лет)"
 
-#: masters/forms.py:57
+#: masters/forms.py:58
 msgid "O'zingiz haqingizda"
 msgstr "О себе"
 
-#: masters/forms.py:57
+#: masters/forms.py:58
 msgid "Rasm"
 msgstr "Фото"
 
-#: masters/forms.py:57 templates/masters/detail.html:39
+#: masters/forms.py:58 templates/masters/detail.html:39
 msgid "Hudud"
 msgstr "Район работы"
 
-#: masters/forms.py:58
+#: masters/forms.py:59
 msgid "Xizmat radiusi (km)"
 msgstr "Радиус выезда (км)"
 
-#: masters/forms.py:59
+#: masters/forms.py:60
 msgid "Karta egasi"
 msgstr "Владелец карты"
 
-#: masters/forms.py:62
+#: masters/forms.py:63
 msgid ""
 "Saytda ko'rinadi. Aniq uy manzilini yozmang — tuman yoki mahalla yetarli."
 msgstr ""
 "Видно на сайте. Не указывайте точный домашний адрес — достаточно района или "
 "махалли."
 
-#: masters/forms.py:63
+#: masters/forms.py:64
 msgid "Qancha uzoqlikdagi buyurtmalarga borasiz"
 msgstr "На какое расстояние вы готовы выезжать"
 
-#: masters/forms.py:64
+#: masters/forms.py:65
 msgid "Kartadagi ism familiya"
 msgstr "Имя и фамилия на карте"
 
-#: masters/forms.py:67
+#: masters/forms.py:68
 msgid "Ism familiyangizni kiriting"
 msgstr "Введите имя и фамилию"
 
-#: masters/forms.py:68
+#: masters/forms.py:69
 msgid "Kamida bitta yo'nalishni tanlang"
 msgstr "Выберите хотя бы одно направление"
 
-#: masters/forms.py:75
+#: masters/forms.py:76
 msgid "Ism familiyani harflar bilan yozing (maxsus belgilarsiz)."
 msgstr "Укажите имя и фамилию буквами (без специальных символов)."
 
-#: masters/forms.py:89
+#: masters/forms.py:90
 msgid "Karta raqami 16 ta raqamdan iborat bo'lishi kerak"
 msgstr "Номер карты должен состоять из 16 цифр"
 
-#: masters/forms.py:95 repair_service/photos.py:35
+#: masters/forms.py:96 repair_service/photos.py:35
 #, python-format
 msgid "Rasm hajmi %(mb)s MB dan oshmasligi kerak"
 msgstr "Размер фото не должен превышать %(mb)s МБ"
 
-#: masters/forms.py:109
+#: masters/forms.py:110
 msgid ""
 "Joylashuvingizni aniqlang (\"Joylashuvimni aniqlash\" tugmasi) yoki tumanni "
 "tanlang"
@@ -177,104 +185,104 @@ msgstr ""
 "Определите местоположение (кнопка «Определить моё местоположение») или "
 "выберите район"
 
-#: masters/forms.py:112
+#: masters/forms.py:113
 msgid "Joylashuv O'zbekiston hududidan tashqarida. Qaytadan aniqlang."
 msgstr "Местоположение за пределами Узбекистана. Определите заново."
 
-#: masters/forms.py:122 masters/forms.py:183 masters/forms.py:269
+#: masters/forms.py:123 masters/forms.py:184 masters/forms.py:270
 #: templates/masters/register.html:20 templates/partials/otp_gate.html:10
 msgid "Telefon raqam"
 msgstr "Номер телефона"
 
-#: masters/forms.py:125 templates/masters/login.html:20
+#: masters/forms.py:126 templates/masters/login.html:20
 msgid "Parol"
 msgstr "Пароль"
 
-#: masters/forms.py:126 masters/forms.py:271
+#: masters/forms.py:127 masters/forms.py:272
 msgid "Parolni takrorlang"
 msgstr "Повторите пароль"
 
-#: masters/forms.py:128
+#: masters/forms.py:129
 msgid ""
 "Shaxsiy ma'lumotlarim qayta ishlanishiga va saytda e'lon qilinishiga roziman"
 msgstr "Согласен на обработку персональных данных и их публикацию на сайте"
 
-#: masters/forms.py:129
+#: masters/forms.py:130
 msgid "Davom etish uchun rozilik bering"
 msgstr "Чтобы продолжить, дайте согласие"
 
-#: masters/forms.py:142 masters/forms.py:281
+#: masters/forms.py:143 masters/forms.py:282
 msgid "Telefon raqamni SMS kod bilan tasdiqlang"
 msgstr "Подтвердите номер телефона кодом из SMS"
 
-#: masters/forms.py:145
+#: masters/forms.py:146
 msgid ""
 "Bu raqam bilan allaqachon ro'yxatdan o'tilgan. Kirish sahifasidan "
 "foydalaning."
 msgstr "Этот номер уже зарегистрирован. Воспользуйтесь страницей входа."
 
-#: masters/forms.py:152 masters/forms.py:291
+#: masters/forms.py:153 masters/forms.py:292
 msgid "Parollar mos kelmadi"
 msgstr "Пароли не совпадают"
 
-#: masters/forms.py:188
+#: masters/forms.py:189
 msgid "Telefon raqam yoki parol noto'g'ri."
 msgstr "Неверный номер телефона или пароль."
 
-#: masters/forms.py:189
+#: masters/forms.py:190
 msgid "Bu akkaunt bloklangan."
 msgstr "Этот аккаунт заблокирован."
 
-#: masters/forms.py:213
+#: masters/forms.py:214
 msgid "Usta haqida fikringiz (ixtiyoriy)"
 msgstr "Ваш отзыв о мастере (необязательно)"
 
-#: masters/forms.py:216 templates/partials/request_form.html:26
+#: masters/forms.py:217 templates/partials/request_form.html:26
 #: templates/support/_chat.html:16
 msgid "Ismingiz"
 msgstr "Ваше имя"
 
-#: masters/forms.py:216 templates/orders/_photos.html:38
+#: masters/forms.py:217 templates/orders/_photos.html:38
 msgid "Izoh"
 msgstr "Комментарий"
 
-#: masters/forms.py:216 masters/models.py:318
+#: masters/forms.py:217 masters/models.py:318
 msgid "Ish sifati"
 msgstr "Качество работы"
 
-#: masters/forms.py:217 masters/models.py:319
+#: masters/forms.py:218 masters/models.py:319
 msgid "O'z vaqtida kelishi"
 msgstr "Пунктуальность"
 
-#: masters/forms.py:217 masters/models.py:320
+#: masters/forms.py:218 masters/models.py:320
 msgid "Narx adolatliligi"
 msgstr "Справедливость цены"
 
-#: masters/forms.py:217 masters/models.py:321
+#: masters/forms.py:218 masters/models.py:321
 msgid "Muomala madaniyati"
 msgstr "Вежливость"
 
-#: masters/forms.py:220
+#: masters/forms.py:221
 msgid "Baho qo'ying"
 msgstr "Поставьте оценку"
 
-#: masters/forms.py:242
+#: masters/forms.py:243
 msgid "Ish narxi (so'm)"
 msgstr "Стоимость работы (сум)"
 
-#: masters/forms.py:244
+#: masters/forms.py:245
 msgid "To'lov tartibi"
 msgstr "Порядок оплаты"
 
-#: masters/forms.py:245 templates/catalog.html:38
+#: masters/forms.py:246 templates/catalog.html:38
 msgid "Narxga nima kiradi"
 msgstr "Что входит в цену"
 
-#: masters/forms.py:246
+#: masters/forms.py:247
 msgid "Masalan: nasos almashtirish, ehtiyot qism narxi bilan"
 msgstr "Например: замена насоса, с учётом стоимости запчасти"
 
-#: masters/forms.py:260
+#: masters/forms.py:261
 #, python-format
 msgid ""
 "Narx katalogdagidan %(diff)s%% farq qiladi. Mijoz tushunishi uchun sababini "
@@ -283,85 +291,85 @@ msgstr ""
 "Цена отличается от каталожной на %(diff)s%%. Укажите причину, чтобы клиент "
 "понял (например: дополнительная запчасть, сложный доступ)."
 
-#: masters/forms.py:270
+#: masters/forms.py:271
 msgid "Yangi parol"
 msgstr "Новый пароль"
 
-#: masters/forms.py:284
+#: masters/forms.py:285
 msgid "Bu raqam bilan ro'yxatdan o'tilmagan"
 msgstr "Этот номер не зарегистрирован"
 
-#: masters/forms.py:307 templates/masters/work_schedule.html:18
+#: masters/forms.py:308 templates/masters/work_schedule.html:18
 msgid "Ish kunlari"
 msgstr "Рабочие дни"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Du"
 msgstr "Пн"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Se"
 msgstr "Вт"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Ch"
 msgstr "Ср"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Pa"
 msgstr "Чт"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Ju"
 msgstr "Пт"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Sh"
 msgstr "Сб"
 
-#: masters/forms.py:308 masters/schedule.py:19
+#: masters/forms.py:309 masters/schedule.py:19
 msgid "Ya"
 msgstr "Вс"
 
-#: masters/forms.py:309
+#: masters/forms.py:310
 msgid "Boshlanishi"
 msgstr "Начало"
 
-#: masters/forms.py:310
+#: masters/forms.py:311
 msgid "Tugashi"
 msgstr "Конец"
 
-#: masters/forms.py:316
+#: masters/forms.py:317
 msgid ""
 "Boshlanish va tugash vaqtini birga kiriting (yoki ikkalasini bo'sh "
 "qoldiring)."
 msgstr "Укажите время начала и окончания вместе (или оставьте оба пустыми)."
 
-#: masters/forms.py:319
+#: masters/forms.py:320
 msgid "Ish tugash vaqti boshlanishidan keyin bo'lishi kerak."
 msgstr "Время окончания должно быть позже начала."
 
-#: masters/forms.py:324
+#: masters/forms.py:325
 msgid "Qachondan"
 msgstr "С"
 
-#: masters/forms.py:325
+#: masters/forms.py:326
 msgid "Qachongacha"
 msgstr "По"
 
-#: masters/forms.py:326 templates/orders/_photos.html:38
+#: masters/forms.py:327 templates/orders/_photos.html:38
 msgid "Izoh (ixtiyoriy)"
 msgstr "Подпись (необязательно)"
 
-#: masters/forms.py:336
+#: masters/forms.py:337
 msgid "Tugash sanasi boshlanishidan oldin bo'lmasligi kerak."
 msgstr "Дата окончания не может быть раньше начала."
 
-#: masters/forms.py:338
+#: masters/forms.py:339
 msgid "O'tgan sanani belgilab bo'lmaydi."
 msgstr "Нельзя указать прошедшую дату."
 
-#: masters/forms.py:340
+#: masters/forms.py:341
 msgid "Bir martada ko'pi bilan 90 kun."
 msgstr "Не более 90 дней за раз."
 
@@ -381,7 +389,7 @@ msgstr "На проверке"
 msgid "Tasdiqlangan"
 msgstr "Подтверждён"
 
-#: masters/models.py:98 payments/models.py:20
+#: masters/models.py:98 payments/models.py:21
 msgid "Rad etilgan"
 msgstr "Отклонено"
 
@@ -467,33 +475,33 @@ msgstr ""
 "Заранее точно согласуйте цену и объём работ, фотографируйте до и после "
 "работы."
 
-#: masters/schedule.py:77
+#: masters/schedule.py:80
 msgid "Har kuni"
 msgstr "Ежедневно"
 
-#: masters/schedule.py:90
+#: masters/schedule.py:93
 msgid "Dam olishda"
 msgstr "В отпуске"
 
-#: masters/schedule.py:95
+#: masters/schedule.py:98
 msgid "Hozir ishlamaydi"
 msgstr "Сейчас не работает"
 
-#: masters/schedule.py:99
+#: masters/schedule.py:102
 #, python-format
 msgid "ertaga %(t)s"
 msgstr "завтра %(t)s"
 
-#: masters/schedule.py:102
+#: masters/schedule.py:105
 #, python-format
 msgid "Hozir ishlamaydi — %(when)s dan"
 msgstr "Сейчас не работает — с %(when)s"
 
-#: masters/schedule.py:110
+#: masters/schedule.py:113
 msgid "Bu kun dam olish kuningiz sifatida belgilangan."
 msgstr "Этот день отмечен как ваш выходной."
 
-#: masters/schedule.py:111
+#: masters/schedule.py:114
 msgid "Bu vaqt ish jadvalingizdan tashqarida."
 msgstr "Это время вне вашего графика работы."
 
@@ -559,7 +567,7 @@ msgstr "Заявка бесплатна, деньги переходят мас�
 msgid "Bosh sahifa"
 msgstr "Главная"
 
-#: masters/seo.py:72 templates/base.html:49 templates/masters/list.html:4
+#: masters/seo.py:72 templates/base.html:47 templates/masters/list.html:4
 #: templates/masters/list.html:15
 msgid "Ustalar"
 msgstr "Мастера"
@@ -630,65 +638,65 @@ msgstr "Профиль сохранён."
 msgid "Kurs tugadi — rahmat! Endi siz platforma qoidalarini bilasiz."
 msgstr "Курс пройден — спасибо! Теперь вы знаете правила платформы."
 
-#: masters/views.py:397
+#: masters/views.py:398
 msgid "Dam olish kuni o'chirildi."
 msgstr "Выходной удалён."
 
-#: masters/views.py:403
+#: masters/views.py:404
 msgid "Dam olish kunlari saqlandi — bu kunlarda qidiruvda ko'rinmaysiz."
 msgstr "Выходные сохранены — в эти дни вас не будет в поиске."
 
-#: masters/views.py:412
+#: masters/views.py:413
 msgid "Ish jadvali saqlandi."
 msgstr "График работы сохранён."
 
-#: masters/views.py:432
+#: masters/views.py:433
 msgid "Hujjatlar yuborildi. Administrator 1 ish kuni ichida tekshiradi."
 msgstr ""
 "Документы отправлены. Администратор проверит их в течение 1 рабочего дня."
 
-#: masters/views.py:450
+#: masters/views.py:451
 msgid "Endi siz buyurtma qabul qilasiz."
 msgstr "Теперь вы принимаете заказы."
 
-#: masters/views.py:451
+#: masters/views.py:452
 msgid "Siz qidiruvdan vaqtincha yashirildingiz. Yangi buyurtmalar kelmaydi."
 msgstr "Вы временно скрыты из поиска. Новые заказы не поступят."
 
-#: masters/views.py:526
+#: masters/views.py:527
 msgid "Kelish vaqti saqlandi — mijozga xabar yuborildi."
 msgstr "Время приезда сохранено — клиенту отправлено уведомление."
 
-#: masters/views.py:528
+#: masters/views.py:529
 #, python-format
 msgid "Diqqat: shu vaqtga yaqin boshqa buyurtmangiz bor (#%(id)s)."
 msgstr "Внимание: на близкое время у вас есть другой заказ (#%(id)s)."
 
-#: masters/views.py:545
+#: masters/views.py:546
 msgid "Mijozga xabar yuborildi — u natijani tasdiqlaydi."
 msgstr "Клиенту отправлено уведомление — он подтвердит результат."
 
-#: masters/views.py:560
+#: masters/views.py:561
 msgid "Buyurtmadan voz kechdingiz. U boshqa ustalarga taklif qilinadi."
 msgstr "Вы отказались от заказа. Он будет предложен другим мастерам."
 
-#: masters/views.py:563
+#: masters/views.py:564
 msgid ""
 "Ish bajarildi deb belgilandi. Mijoz natijani tasdiqlashi va baholashi kerak."
 msgstr ""
 "Работа отмечена как выполненная. Клиент должен подтвердить результат и "
 "оставить оценку."
 
-#: masters/views.py:565
+#: masters/views.py:566
 #, python-format
 msgid "Buyurtma #%(id)s: %(status)s"
 msgstr "Заказ #%(id)s: %(status)s"
 
-#: masters/views.py:585
+#: masters/views.py:586
 msgid "Narx taklifi mijozga yuborildi."
 msgstr "Предложение цены отправлено клиенту."
 
-#: masters/views.py:607 repair_service/order_views.py:443
+#: masters/views.py:608 repair_service/order_views.py:443
 msgid "Rasm o'chirildi."
 msgstr "Фото удалено."
 
@@ -723,63 +731,63 @@ msgstr "Попытки исчерпаны. Запросите новый код.
 msgid "Kod noto'g'ri. Qolgan urinishlar: %(n)s"
 msgstr "Неверный код. Осталось попыток: %(n)s"
 
-#: payments/models.py:18
+#: payments/models.py:19
 msgid "Mijoz javobini kutmoqda"
 msgstr "Ожидает ответа клиента"
 
-#: payments/models.py:19
+#: payments/models.py:20
 msgid "Kelishilgan"
 msgstr "Согласовано"
 
-#: payments/models.py:59
+#: payments/models.py:60
 msgid "To'lanmagan"
 msgstr "Не оплачено"
 
-#: payments/models.py:60 templates/orders/_money.html:8
+#: payments/models.py:61 templates/orders/_money.html:8
 msgid "Ushlab turilibdi"
 msgstr "Удерживается"
 
-#: payments/models.py:61
+#: payments/models.py:62
 msgid "Ustaga chiqarildi"
 msgstr "Выплачено мастеру"
 
-#: payments/models.py:62
+#: payments/models.py:63
 msgid "Qaytarildi"
 msgstr "Возвращено"
 
-#: payments/models.py:141
+#: payments/models.py:148
 msgid "Foiz"
 msgstr "Процент"
 
-#: payments/models.py:141
+#: payments/models.py:148
 msgid "Qat'iy summa"
 msgstr "Фиксированная сумма"
 
-#: payments/models.py:143
+#: payments/models.py:150
 msgid "Aksiya"
 msgstr "Акция"
 
-#: payments/models.py:143
+#: payments/models.py:150
 msgid "Referal (do'stga)"
 msgstr "Реферальный (для друга)"
 
-#: payments/models.py:144
+#: payments/models.py:151
 msgid "Referal mukofoti"
 msgstr "Реферальная награда"
 
-#: payments/models.py:245
+#: payments/models.py:252
 msgid "To'lov kutilmoqda"
 msgstr "Ожидает оплаты"
 
-#: payments/models.py:246 templates/business/invoice.html:6
+#: payments/models.py:253 templates/business/invoice.html:6
 msgid "To'langan"
 msgstr "Оплачено"
 
-#: payments/models.py:247
+#: payments/models.py:254
 msgid "Bekor qilingan"
 msgstr "Отменено"
 
-#: payments/payouts.py:166
+#: payments/payouts.py:171
 #, python-format
 msgid "%(amount)s so'm kartangizga (•••• %(card)s) o'tkazildi. Rahmat!"
 msgstr "%(amount)s сум переведено на вашу карту (•••• %(card)s). Спасибо!"
@@ -884,31 +892,31 @@ msgstr ""
 "%(amount)s сум возвращено (заказ #%(id)s). Деньги поступят на карту в сроки "
 "платёжной системы. %(url)s"
 
-#: payments/services.py:63 payments/services.py:69
+#: payments/services.py:67 payments/services.py:73
 msgid "Narxni hozir o'zgartirib bo'lmaydi"
 msgstr "Сейчас цену изменить нельзя"
 
-#: payments/services.py:65
+#: payments/services.py:69
 msgid "Summa musbat bo'lishi kerak"
 msgstr "Сумма должна быть положительной"
 
-#: payments/services.py:84 payments/services.py:108
+#: payments/services.py:88 payments/services.py:115
 msgid "Bu taklif allaqachon ko'rib chiqilgan"
 msgstr "Это предложение уже рассмотрено"
 
-#: payments/services.py:86
+#: payments/services.py:90
 msgid "Usta narxni o'zgartirdi — yangi taklif bilan tanishib chiqing"
 msgstr "Мастер изменил цену — ознакомьтесь с новым предложением"
 
-#: payments/services.py:88
+#: payments/services.py:92
 msgid "Bu buyurtma bo'yicha to'lovlar bor — administratorga murojaat qiling"
 msgstr "По этому заказу уже есть платежи — обратитесь к администратору"
 
-#: payments/services.py:155
+#: payments/services.py:162
 msgid "Bu bosqich mablag'ini hozir chiqarib bo'lmaydi"
 msgstr "Сейчас нельзя выплатить средства этого этапа"
 
-#: payments/services.py:167
+#: payments/services.py:174
 msgid "Faqat ushlab turilgan mablag' qaytariladi"
 msgstr "Вернуть можно только удерживаемые средства"
 
@@ -930,15 +938,15 @@ msgid ""
 "turiladi."
 msgstr "Оплата принята. Деньги удерживаются на платформе до выполнения этапа."
 
-#: payments/views.py:91
+#: payments/views.py:95
 msgid "Tarif faollashtirildi."
 msgstr "Тариф активирован."
 
-#: repair_service/chat.py:80 repair_service/support.py:52
+#: repair_service/chat.py:80 repair_service/support.py:53
 msgid "Xabar matnini yozing."
 msgstr "Введите текст сообщения."
 
-#: repair_service/chat.py:82 repair_service/support.py:54
+#: repair_service/chat.py:82 repair_service/support.py:55
 #, python-format
 msgid "Xabar %(n)s belgidan oshmasligi kerak."
 msgstr "Сообщение не должно превышать %(n)s символов."
@@ -947,7 +955,7 @@ msgstr "Сообщение не должно превышать %(n)s симво
 msgid "Bu buyurtmada yozishma yopilgan."
 msgstr "Переписка по этому заказу закрыта."
 
-#: repair_service/chat.py:92 repair_service/support.py:60
+#: repair_service/chat.py:92 repair_service/support.py:61
 msgid "Juda ko'p xabar. Bir daqiqadan keyin urinib ko'ring."
 msgstr "Слишком много сообщений. Попробуйте через минуту."
 
@@ -1260,23 +1268,23 @@ msgstr "Отписаться: %(url)s"
 msgid "Yaratildi"
 msgstr "Создан"
 
-#: repair_service/models.py:25 repair_service/workflow.py:33
+#: repair_service/models.py:25 repair_service/workflow.py:35
 msgid "Qabul qilindi"
 msgstr "Принят"
 
-#: repair_service/models.py:26 repair_service/workflow.py:35
+#: repair_service/models.py:26 repair_service/workflow.py:37
 msgid "Joyida"
 msgstr "На месте"
 
-#: repair_service/models.py:27 repair_service/workflow.py:37
+#: repair_service/models.py:27 repair_service/workflow.py:39
 msgid "Ishda"
 msgstr "В работе"
 
-#: repair_service/models.py:28 repair_service/workflow.py:39
+#: repair_service/models.py:28 repair_service/workflow.py:41
 msgid "Bajarildi"
 msgstr "Выполнен"
 
-#: repair_service/models.py:29 repair_service/workflow.py:41
+#: repair_service/models.py:29 repair_service/workflow.py:43
 msgid "Tasdiqlandi"
 msgstr "Подтверждён"
 
@@ -1304,93 +1312,93 @@ msgstr "Вечером 16:00–20:00"
 msgid "Kech 20:00–22:00"
 msgstr "Поздно 20:00–22:00"
 
-#: repair_service/models.py:172 templates/business/act.html:8
+#: repair_service/models.py:177 templates/business/act.html:8
 #: templates/business/act.html:21 templates/index.html:95
 #: templates/partials/order_timeline.html:10
 msgid "Buyurtmachi"
 msgstr "Заказчик"
 
-#: repair_service/models.py:173 templates/index.html:96
+#: repair_service/models.py:178 templates/index.html:96
 #: templates/index.html:193 templates/orders/_warranty.html:18
 #: templates/orders/customer.html:142
 #: templates/partials/order_timeline.html:10
 msgid "Usta"
 msgstr "Мастер"
 
-#: repair_service/models.py:174 templates/orders/_warranty.html:19
+#: repair_service/models.py:179 templates/orders/_warranty.html:19
 msgid "Administrator"
 msgstr "Администратор"
 
-#: repair_service/models.py:175
+#: repair_service/models.py:180
 msgid "Tizim"
 msgstr "Система"
 
-#: repair_service/models.py:453 templates/orders/customer.html:171
+#: repair_service/models.py:458 templates/orders/customer.html:171
 #: templates/orders/master.html:111
 msgid "Muammo"
 msgstr "Проблема"
 
-#: repair_service/models.py:454 templates/masters/detail.html:68
+#: repair_service/models.py:459 templates/masters/detail.html:68
 msgid "Oldin"
 msgstr "До"
 
-#: repair_service/models.py:455 templates/masters/detail.html:69
+#: repair_service/models.py:460 templates/masters/detail.html:69
 msgid "Keyin"
 msgstr "После"
 
-#: repair_service/models.py:493
+#: repair_service/models.py:498
 msgid "Ustaga yuborildi"
 msgstr "Отправлено мастеру"
 
-#: repair_service/models.py:494
+#: repair_service/models.py:499
 msgid "Usta tuzatdi"
 msgstr "Мастер исправил"
 
-#: repair_service/models.py:495
+#: repair_service/models.py:500
 msgid "Hal bo'ldi"
 msgstr "Решено"
 
-#: repair_service/models.py:496
+#: repair_service/models.py:501
 msgid "Administratorda"
 msgstr "У администратора"
 
-#: repair_service/models.py:497
+#: repair_service/models.py:502
 msgid "Rad etildi"
 msgstr "Отклонено"
 
-#: repair_service/models.py:498
+#: repair_service/models.py:503
 msgid "Kompensatsiya to'landi"
 msgstr "Компенсация выплачена"
 
-#: repair_service/models.py:539
+#: repair_service/models.py:544
 msgid "Qat'iy narx"
 msgstr "Фиксированная цена"
 
-#: repair_service/models.py:540
+#: repair_service/models.py:545
 msgid "...dan (minimal narx)"
 msgstr "от ... (минимальная цена)"
 
-#: repair_service/models.py:545
+#: repair_service/models.py:550
 msgid "xizmat"
 msgstr "услуга"
 
-#: repair_service/models.py:546
+#: repair_service/models.py:551
 msgid "dona"
 msgstr "шт."
 
-#: repair_service/models.py:547
+#: repair_service/models.py:552
 msgid "metr"
 msgstr "м"
 
-#: repair_service/models.py:548
+#: repair_service/models.py:553
 msgid "m²"
 msgstr "м²"
 
-#: repair_service/models.py:549
+#: repair_service/models.py:554
 msgid "nuqta"
 msgstr "точка"
 
-#: repair_service/models.py:550
+#: repair_service/models.py:555
 msgid "soat"
 msgstr "час"
 
@@ -1522,7 +1530,7 @@ msgstr "Этот мастер сейчас не работает на сайте
 msgid "Juda ko'p ariza yuborildi. Iltimos, birozdan keyin urinib ko'ring."
 msgstr "Слишком много заявок. Пожалуйста, попробуйте позже."
 
-#: repair_service/order_views.py:352
+#: repair_service/order_views.py:353
 #, python-format
 msgid "Qayta chaqiruv: #%(id)s"
 msgstr "Повторный вызов: #%(id)s"
@@ -1587,12 +1595,12 @@ msgstr "мастера"
 msgid "Uyingiz uchun ishonchli ustalar: santexnik, elektrik, maishiy texnika."
 msgstr "Надёжные мастера для дома: сантехник, электрик, бытовая техника."
 
-#: repair_service/pwa.py:58 templates/base.html:91 templates/base.html:132
+#: repair_service/pwa.py:58 templates/base.html:89 templates/base.html:130
 #: templates/index.html:22
 msgid "Usta topish"
 msgstr "Найти мастера"
 
-#: repair_service/pwa.py:59 templates/base.html:94
+#: repair_service/pwa.py:59 templates/base.html:92
 #: templates/orders/customer.html:17 templates/orders/my_orders.html:4
 #: templates/orders/my_orders.html:10
 msgid "Mening buyurtmalarim"
@@ -1662,15 +1670,15 @@ msgstr "Напоминание: мастер придёт завтра в %(t)s.
 msgid "Eslatma: #%(id)s buyurtma — %(t)s da. %(url)s"
 msgstr "Напоминание: заказ #%(id)s — в %(t)s. %(url)s"
 
-#: repair_service/support.py:45
+#: repair_service/support.py:46
 msgid "Operator"
 msgstr "Оператор"
 
-#: repair_service/support.py:45 templates/orders/master.html:103
+#: repair_service/support.py:46 templates/orders/master.html:103
 msgid "Mijoz"
 msgstr "Клиент"
 
-#: repair_service/support.py:117
+#: repair_service/support.py:116
 #, python-format
 msgid ""
 "Operator javob berdi: «%(text)s»\n"
@@ -1679,39 +1687,39 @@ msgstr ""
 "Оператор ответил: «%(text)s»\n"
 "%(url)s"
 
-#: repair_service/support.py:130
+#: repair_service/support.py:129
 #, python-format
 msgid "Operator javob berdi. O'qish: %(url)s"
 msgstr "Оператор ответил. Прочитать: %(url)s"
 
-#: repair_service/views.py:126
+#: repair_service/views.py:120
 msgid ""
 "Juda ko'p ariza yuborildi. Iltimos, birozdan keyin urinib ko'ring yoki "
 "qo'ng'iroq qiling."
 msgstr "Слишком много заявок. Попробуйте чуть позже или позвоните нам."
 
-#: repair_service/views.py:148
+#: repair_service/views.py:142
 #, python-format
 msgid "Arizangiz %(master)sga yuborildi. Usta tez orada qo'ng'iroq qiladi."
 msgstr "Заявка отправлена мастеру %(master)s. Он скоро перезвонит."
 
-#: repair_service/views.py:151
+#: repair_service/views.py:145
 msgid ""
 "Arizangiz qabul qilindi! Operatorimiz eng yaqin ustani topib, siz bilan "
 "bog'lanadi."
 msgstr ""
 "Заявка принята! Оператор подберёт ближайшего мастера и свяжется с вами."
 
-#: repair_service/views.py:164
+#: repair_service/views.py:158
 msgid "Arizangiz uchun rahmat!"
 msgstr "Спасибо за заявку!"
 
-#: repair_service/views.py:227 templates/base.html:124
+#: repair_service/views.py:221 templates/base.html:122
 #: templates/legal/base_legal.html:21 templates/masters/register.html:43
 msgid "Ommaviy oferta"
 msgstr "Публичная оферта"
 
-#: repair_service/views.py:231 templates/base.html:124
+#: repair_service/views.py:225 templates/base.html:122
 #: templates/legal/base_legal.html:21 templates/masters/documents.html:40
 #: templates/masters/register.html:43
 msgid "Maxfiylik siyosati"
@@ -1806,109 +1814,109 @@ msgstr "Ваше гарантийное обращение рассмотрен�
 msgid "Kafolat murojaatingiz yopildi: %(url)s"
 msgstr "Ваше гарантийное обращение закрыто: %(url)s"
 
-#: repair_service/workflow.py:31
+#: repair_service/workflow.py:33
 msgid "Buyurtma yaratildi"
 msgstr "Заказ создан"
 
-#: repair_service/workflow.py:32
+#: repair_service/workflow.py:34
 msgid "Vazifa, manzil va qulay vaqtni tasvirlaysiz."
 msgstr "Вы описываете задачу, адрес и удобное время."
 
-#: repair_service/workflow.py:34
+#: repair_service/workflow.py:36
 msgid "Usta ishni olishini tasdiqlaydi."
 msgstr "Мастер подтверждает, что берёт работу."
 
-#: repair_service/workflow.py:36
+#: repair_service/workflow.py:38
 msgid "Usta kelganini belgilaydi — buni buyurtmada darhol ko'rasiz."
 msgstr "Мастер отмечает, что прибыл — вы сразу видите это в заказе."
 
-#: repair_service/workflow.py:38
+#: repair_service/workflow.py:40
 msgid "Ish haqiqatan boshlanganda status o'zgaradi."
 msgstr "Статус меняется, когда работа действительно началась."
 
-#: repair_service/workflow.py:40
+#: repair_service/workflow.py:42
 msgid "Usta o'z tomonidan buyurtmani yopadi."
 msgstr "Мастер закрывает заказ со своей стороны."
 
-#: repair_service/workflow.py:42
+#: repair_service/workflow.py:44
 msgid "Siz natijani tekshirasiz, tasdiqlaysiz va baholaysiz."
 msgstr "Вы проверяете результат, подтверждаете и оцениваете."
 
-#: repair_service/workflow.py:47
+#: repair_service/workflow.py:49
 msgid "Qabul qilish"
 msgstr "Принять"
 
-#: repair_service/workflow.py:48
+#: repair_service/workflow.py:50
 msgid "Joyga yetib keldim"
 msgstr "Я на месте"
 
-#: repair_service/workflow.py:49
+#: repair_service/workflow.py:51
 msgid "Ishni boshladim"
 msgstr "Начал работу"
 
-#: repair_service/workflow.py:50
+#: repair_service/workflow.py:52
 msgid "Ish bajarildi"
 msgstr "Работа выполнена"
 
-#: repair_service/workflow.py:53
+#: repair_service/workflow.py:55
 msgid "Voz kechish"
 msgstr "Отказаться"
 
-#: repair_service/workflow.py:55 templates/masters/review_verify.html:4
+#: repair_service/workflow.py:57 templates/masters/review_verify.html:4
 msgid "Natijani tasdiqlash"
 msgstr "Подтвердить результат"
 
-#: repair_service/workflow.py:56
+#: repair_service/workflow.py:58
 msgid "Buyurtmani bekor qilish"
 msgstr "Отменить заказ"
 
-#: repair_service/workflow.py:58
+#: repair_service/workflow.py:60
 msgid "Muammo bor (nizo ochish)"
 msgstr "Есть проблема (открыть спор)"
 
-#: repair_service/workflow.py:98 telegram_bot/handlers.py:272
+#: repair_service/workflow.py:100 telegram_bot/handlers.py:272
 #: telegram_bot/handlers.py:279
 msgid "Noma'lum amal"
 msgstr "Неизвестное действие"
 
-#: repair_service/workflow.py:101 repair_service/workflow.py:147
+#: repair_service/workflow.py:103 repair_service/workflow.py:149
 msgid "Bu amalni hozirgi bosqichda bajarib bo'lmaydi"
 msgstr "Это действие недоступно на текущем этапе"
 
-#: repair_service/workflow.py:103
+#: repair_service/workflow.py:105
 msgid "Buyurtmaga usta biriktirilmagan"
 msgstr "К заказу не назначен мастер"
 
-#: repair_service/workflow.py:107
+#: repair_service/workflow.py:109
 msgid "Ishni boshlashdan oldin narxni taklif qiling va mijoz rozi bo'lsin"
 msgstr "Перед началом работ предложите цену и получите согласие клиента"
 
-#: repair_service/workflow.py:114
+#: repair_service/workflow.py:116
 #, python-format
 msgid "Avval to'lang: %(names)s"
 msgstr "Сначала оплатите: %(names)s"
 
-#: repair_service/workflow.py:115
+#: repair_service/workflow.py:117
 #, python-format
 msgid "Mijoz hali to'lamagan: %(names)s. To'lovdan keyin davom eting."
 msgstr "Клиент ещё не оплатил: %(names)s. Продолжите после оплаты."
 
-#: repair_service/workflow.py:149
+#: repair_service/workflow.py:151
 msgid ""
 "Mijoz to'lov qilgan — voz kechish uchun administratorga murojaat qiling"
 msgstr "Клиент уже внёс оплату — для отказа обратитесь к администратору"
 
-#: repair_service/workflow.py:152
+#: repair_service/workflow.py:154
 msgid ""
 "Mijoz to'lovni boshlagan — voz kechish uchun administratorga murojaat qiling"
 msgstr "Клиент начал оплату — чтобы отказаться, обратитесь к администратору"
 
-#: repair_service/workflow.py:163
+#: repair_service/workflow.py:165
 #, python-format
 msgid "Usta voz kechdi: %(name)s"
 msgstr "Мастер отказался: %(name)s"
 
-#: repair_service/workflow.py:193
+#: repair_service/workflow.py:194
 #, python-format
 msgid "Avtomatik: mijoz %(h)s soat ichida javob bermadi"
 msgstr "Автоматически: клиент не ответил в течение %(h)s ч"
@@ -2077,32 +2085,32 @@ msgstr ""
 "Найдите ближайшего проверенного мастера, посмотрите отзывы и оставьте "
 "бесплатную заявку. Деньги переходят мастеру после выполнения работы."
 
-#: templates/base.html:39
+#: templates/base.html:37
 msgid "Asosiy mazmunga o'tish"
 msgstr "Перейти к основному содержимому"
 
-#: templates/base.html:46
+#: templates/base.html:44
 msgid "Menyu"
 msgstr "Меню"
 
-#: templates/base.html:47
+#: templates/base.html:45
 msgid "Asosiy menyu"
 msgstr "Главное меню"
 
-#: templates/base.html:51 templates/catalog.html:9 templates/index.html:122
+#: templates/base.html:49 templates/catalog.html:9 templates/index.html:122
 #: templates/masters/detail.html:83
 msgid "Narxlar"
 msgstr "Цены"
 
-#: templates/base.html:52 templates/masters/_seo_block.html:31
+#: templates/base.html:50 templates/masters/_seo_block.html:31
 msgid "Qanday ishlaydi"
 msgstr "Как это работает"
 
-#: templates/base.html:53
+#: templates/base.html:51
 msgid "Buyurtmalarim"
 msgstr "Мои заказы"
 
-#: templates/base.html:55 templates/masters/dashboard.html:4
+#: templates/base.html:53 templates/masters/dashboard.html:4
 #: templates/masters/documents.html:12 templates/masters/feed.html:10
 #: templates/masters/lessons.html:9 templates/masters/profile_edit.html:11
 #: templates/masters/work_schedule.html:10 templates/orders/master.html:13
@@ -2110,20 +2118,20 @@ msgstr "Мои заказы"
 msgid "Kabinet"
 msgstr "Кабинет"
 
-#: templates/base.html:59 templates/masters/login.html:25
+#: templates/base.html:57 templates/masters/login.html:25
 msgid "Usta bo'lish"
 msgstr "Стать мастером"
 
-#: templates/base.html:60 templates/masters/login.html:4
+#: templates/base.html:58 templates/masters/login.html:4
 #: templates/masters/login.html:22 templates/masters/register.html:45
 msgid "Kirish"
 msgstr "Войти"
 
-#: templates/base.html:62
+#: templates/base.html:60
 msgid "Til"
 msgstr "Язык"
 
-#: templates/base.html:86
+#: templates/base.html:84
 msgid ""
 "Uyingizdagi nosozliklar uchun tekshirilgan ustalar. Faqat haqiqiy mijozlar "
 "qoldirgan baholar. Pul ish bajarilgandagina ustaga o'tadi."
@@ -2131,63 +2139,63 @@ msgstr ""
 "Проверенные мастера для домашнего ремонта. Только настоящие отзывы клиентов."
 " Деньги переходят мастеру только после выполнения работы."
 
-#: templates/base.html:89
+#: templates/base.html:87
 msgid "Mijozlarga"
 msgstr "Клиентам"
 
-#: templates/base.html:92 templates/catalog.html:4 templates/catalog.html:10
+#: templates/base.html:90 templates/catalog.html:4 templates/catalog.html:10
 msgid "Narxlar katalogi"
 msgstr "Каталог цен"
 
-#: templates/base.html:93 templates/catalog.html:58
+#: templates/base.html:91 templates/catalog.html:58
 #: templates/masters/_seo_block.html:38 templates/masters/list.html:89
 #: templates/orders/my_orders.html:34
 msgid "Ariza qoldirish"
 msgstr "Оставить заявку"
 
-#: templates/base.html:95 templates/index.html:233
+#: templates/base.html:93 templates/index.html:233
 #: templates/masters/for_masters.html:13 templates/masters/for_masters.html:56
 msgid "Savollar"
 msgstr "Вопросы"
 
-#: templates/base.html:99
+#: templates/base.html:97
 msgid "Ustalarga"
 msgstr "Мастерам"
 
-#: templates/base.html:101
+#: templates/base.html:99
 msgid "Nega bizda ishlash kerak"
 msgstr "Почему стоит работать у нас"
 
-#: templates/base.html:102 templates/masters/for_masters.html:50
+#: templates/base.html:100 templates/masters/for_masters.html:50
 #: templates/masters/register.html:12 templates/masters/register.html:44
 msgid "Ro'yxatdan o'tish"
 msgstr "Регистрация"
 
-#: templates/base.html:103
+#: templates/base.html:101
 msgid "Kabinetga kirish"
 msgstr "Вход в кабинет"
 
-#: templates/base.html:107
+#: templates/base.html:105
 msgid "Bog'lanish"
 msgstr "Контакты"
 
-#: templates/base.html:118
+#: templates/base.html:116
 msgid "Xizmatlar"
 msgstr "Услуги"
 
-#: templates/base.html:123
+#: templates/base.html:121
 msgid "Barcha huquqlar himoyalangan."
 msgstr "Все права защищены."
 
-#: templates/base.html:131
+#: templates/base.html:129
 msgid "Qo'ng'iroq"
 msgstr "Позвонить"
 
-#: templates/base.html:138 templates/support/thread.html:3
+#: templates/base.html:136 templates/support/thread.html:3
 msgid "Yordam"
 msgstr "Помощь"
 
-#: templates/base.html:139 templates/base.html:140
+#: templates/base.html:137 templates/base.html:138
 #: templates/support/thread.html:11
 msgid "Operator bilan yozishma"
 msgstr "Чат с оператором"
@@ -4026,6 +4034,12 @@ msgid ""
 msgstr ""
 "После подтверждения мастер получит оплату. Поэтому сначала подтвердите "
 "номер."
+
+#: templates/masters/review_verify.html:11
+msgid ""
+"Baho haqiqiy bo'lishi uchun avval raqamingizni SMS kod bilan tasdiqlang."
+msgstr ""
+"Чтобы отзыв был достоверным, сначала подтвердите свой номер кодом из SMS."
 
 #: templates/masters/work_schedule.html:12
 msgid ""

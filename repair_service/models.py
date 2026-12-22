@@ -118,6 +118,11 @@ class ServiceRequest(models.Model):
         verbose_name = "Ta'mirlash arizasi"
         verbose_name_plural = "Ta'mirlash arizalari"
         ordering = ['-created_at']
+        indexes = [
+            models.Index(fields=['status', '-created_at'], name='sr_status_created'),   # lenta, admin, cron
+            models.Index(fields=['phone'], name='sr_phone'),                            # «Buyurtmalarim»
+            models.Index(fields=['-created_at'], name='sr_created'),
+        ]
 
     def __str__(self):
         return f"Ariza #{self.id} - {self.name} ({self.phone})"

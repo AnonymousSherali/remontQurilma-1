@@ -9,7 +9,7 @@ from repair_service.models import ServiceRequest, SupportThread
 
 
 def support_list(request):
-    waiting = support.unanswered()
+    waiting = list(support.unanswered().prefetch_related('messages')[:200])
     waiting_ids = {t.pk for t in waiting}
     recent = [t for t in SupportThread.objects.prefetch_related('messages')[:50] if t.pk not in waiting_ids]
     for thread in waiting + recent:

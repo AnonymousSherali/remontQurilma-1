@@ -3,6 +3,7 @@ from decimal import Decimal
 from django.conf import settings
 from django.db import models
 from django.utils import timezone
+from django.utils.translation import gettext
 from django.utils.translation import gettext_lazy as _
 
 from .plans import PLAN_CHOICES, PLAN_ON_COMPLETION
@@ -87,9 +88,15 @@ class Milestone(models.Model):
         verbose_name_plural = "To'lov bosqichlari"
         ordering = ['order', 'position']
         unique_together = [('order', 'position')]
+        indexes = [models.Index(fields=['state'], name='milestone_state')]    # cron va to'lov ro'yxati
 
     def __str__(self):
         return f'#{self.order_id} · {self.position}. {self.title}'
+
+    @property
+    def label(self):
+        """Bosqich nomi joriy tilda: bazada o'zbekcha (kalit) saqlanadi."""
+        return gettext(self.title) if self.title else ''
 
     @property
     def fee_amount(self):

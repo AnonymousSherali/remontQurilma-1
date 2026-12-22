@@ -93,7 +93,7 @@ def _check_common(data, action, prepare_id=''):
         return ERR_REQUEST, None
     if str(data.get('action')) != str(action):
         return ERR_ACTION, None
-    if not hmac.compare_digest(make_sign(data, prepare_id), data.get('sign_string', '')):
+    if not hmac.compare_digest(make_sign(data, prepare_id).encode(), data.get('sign_string', '').encode()):
         return ERR_SIGN, None
     if str(data.get('service_id')) != str(settings.CLICK_SERVICE_ID):
         return ERR_REQUEST, None
@@ -127,6 +127,10 @@ def prepare(request):
     )
     if payables.account_key(payment) != payable.key:
         return _reply(data, ERR_REQUEST)
+    if payment.state in (Payment.STATE_CANCELLED, Payment.STATE_CANCELLED_AFTER_PERFORM):
+        return _reply(data, ERR_CANCELLED)       # bekor qilingan tranzaksiya qayta ochilmaydi
+    if payment.state == Payment.STATE_PERFORMED:
+        return _reply(data, ERR_ALREADY_PAID)
     return _reply(data, OK, merchant_prepare_id=payment.pk)
 
 
@@ -147,7 +151,7 @@ def complete(request):
     except (TypeError, ValueError, Payment.DoesNotExist):
         return _reply(data, ERR_TRANSACTION_NOT_FOUND)
 
-    if payment.state == Payment.STATE_CANCELLED:
+    if payment.state in (Payment.STATE_CANCELLED, Payment.STATE_CANCELLED_AFTER_PERFORM):
         return _reply(data, ERR_CANCELLED)
     if payment.state == Payment.STATE_PERFORMED:
         return _reply(data, ERR_ALREADY_PAID, merchant_confirm_id=payment.pk)

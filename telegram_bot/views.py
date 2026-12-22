@@ -25,7 +25,7 @@ def webhook(request):
     (setWebhook'da secret_token sifatida berilgan — telegram_webhook buyrug'i)."""
     secret = getattr(settings, 'TELEGRAM_WEBHOOK_SECRET', '')
     header = request.headers.get('X-Telegram-Bot-Api-Secret-Token', '')
-    if not secret or not hmac.compare_digest(secret, header):
+    if not secret or not hmac.compare_digest(secret.encode(), header.encode()):
         return HttpResponseForbidden()
     try:
         update = json.loads(request.body or b'{}')

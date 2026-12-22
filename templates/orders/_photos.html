@@ -1,7 +1,7 @@
 {% load i18n %}
 {# Buyurtma rasmlari. Kontekst: photo_groups, photo_kinds, photo_upload_url, photo_limit, hint #}
 <section class="card" id="rasmlar">
-  <div class="card__title">📷 {% translate "Rasmlar" %}</div>
+  <h2 class="card__title">📷 {% translate "Rasmlar" %}</h2>
   {% for kind, label, items in photo_groups %}
     <div class="photo-group">
       <div class="photo-group__label">{{ label }} <span class="muted">· {{ items|length }}</span></div>
@@ -14,7 +14,7 @@
             {% if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
             {% if photo.deletable %}
               <form method="post" action="{{ photo.delete_url }}" class="photo__del"
-                    onsubmit="return confirm('{% translate "Rasmni o'chirasizmi?" as q %}{{ q|escapejs }}')">{% csrf_token %}
+                    data-confirm="{% translate "Rasmni o'chirasizmi?" %}">{% csrf_token %}
                 <button type="submit" aria-label="{% translate "O'chirish" %}" title="{% translate "O'chirish" %}">✕</button></form>
             {% endif %}
           </figure>
