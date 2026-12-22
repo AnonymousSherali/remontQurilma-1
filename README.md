@@ -692,7 +692,12 @@ Qisqacha:
   Xodimga: Admin → Foydalanuvchilar → «Xodim» + guruh.
 - Monitoring: `SENTRY_DSN` (ixtiyoriy, shaxsiy ma'lumotsiz), UptimeRobot → `/healthz/`, cron xatosi
   Telegram'ga — batafsil [deploy/README.md](deploy/README.md#monitoring).
-- Payme sandbox: `python manage.py payme_sandbox` — sinov bosqichi va sandbox formasi qiymatlari.
+- To'lov sinovlari: `payme_sandbox` (sandbox formasi qiymatlari), `click_sandbox [--live]`, `uzum_sandbox [--live]`
+  (so'rovlar ketma-ketligini o'zi yuborib tekshiradi, bazada iz qoldirmaydi).
+- Kirish himoyasi: bitta login+IP uchun 15 daqiqada 5 ta xato parol — keyin vaqtincha blok (admin va kabinet).
+- CSP yoqilgan (`config/security.py`): shablonga `onclick=` yoki inline `<script>` yozilsa ishlamaydi — kodni
+  `static/js/app.js` ga qo'shing (tasdiq oynasi uchun `data-confirm`). Yangi tashqi xizmat domenini shu faylga qo'shing.
+- `setup_roles` mavjud guruhlaringizga tegmaydi; standart huquqlarni qaytarish — `setup_roles --reset`.
 - Ushlab turilgan pulni chiqarish/qaytarish faqat «Nizolar» sahifasi orqali; platformada pul
   bo'lmasa (naqd reja) qaror kimning foydasiga ekanini tanlaysiz.
 - Mijoz Telegram botni faqat SMS-kod bilan tasdiqlangan brauzerdan ulay oladi (30 daqiqalik

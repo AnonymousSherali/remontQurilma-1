@@ -3,7 +3,6 @@
 from datetime import timedelta
 from decimal import Decimal
 
-from django.contrib.auth import get_user_model
 from django.db import connection
 from django.test import TestCase
 from django.test.utils import CaptureQueriesContext
@@ -91,7 +90,8 @@ class CronSelectionTests(TestCase):
         self.master = make_master()
 
     def test_auto_confirm(self):
-        old, _new = self.order(SR.STATUS_COMPLETED, 73), self.order(SR.STATUS_COMPLETED, 71)
+        old = self.order(SR.STATUS_COMPLETED, 73)
+        self.order(SR.STATUS_COMPLETED, 71)
         self.assertEqual([o.pk for o in workflow.auto_confirm()], [old.pk])
 
     def test_auto_release(self):

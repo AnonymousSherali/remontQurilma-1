@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="uz">
+{# Mustaqil sahifa: baza ishlamay qolganda ham ochilishi kerak — base.html ishlatilmaydi #}
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Texnik nosozlik</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body>
+  <main class="container" style="min-height:80vh;display:grid;place-items:center;text-align:center">
+    <div class="card card--raised" style="max-width:420px">
+      <div style="font-size:3rem" aria-hidden="true">🛠</div>
+      <h1 style="font-size:1.5rem">Texnik nosozlik</h1>
+      <p class="muted">Xatolik haqida xabar oldik. Birozdan keyin qayta urinib ko'ring.</p>
+      <p class="muted" lang="ru">Техническая неполадка. Мы уже знаем о ней — попробуйте чуть позже.</p>
+      <a class="btn btn--primary" href="/">Bosh sahifa / Главная</a>
+    </div>
+  </main>
+</body>
+</html>

@@ -1,6 +1,5 @@
 """Xavfsizlik auditi: topilgan zaifliklar uchun regression testlar."""
 
-import json
 
 from django.contrib.auth import get_user_model
 from django.contrib.auth.models import Group
@@ -9,9 +8,9 @@ from django.test import TestCase, override_settings
 from django.urls import reverse
 
 from config import roles
-from masters.models import Master, Review
+from masters.models import Review
 from payments import services
-from payments.models import Milestone, Payment, Purchase, Refund
+from payments.models import Milestone, Payment, Refund
 from payments.tests import advance, make_order
 from repair_service.models import ServiceRequest as SR
 from repair_service.tests import make_master
@@ -234,3 +233,13 @@ class SecurityHeaderTests(TestCase):
             if re.search(r'\bon(click|submit|change|load|input|error|keyup)=[\"\']', text) or re.search(r'<script(?![^>]*\bsrc=)', text):
                 bad.append(path.name)
         self.assertEqual(bad, [])
+
+
+class ErrorPageTests(TestCase):
+    def test_404_bezakli_va_ruscha(self):
+        response = self.client.get('/ru/yoq-sahifa/')
+        self.assertContains(response, 'Страница не найдена', status_code=404)
+
+    def test_500_bazasiz_ochiladi(self):
+        from django.template.loader import render_to_string
+        self.assertIn('Texnik nosozlik', render_to_string('500.html'))

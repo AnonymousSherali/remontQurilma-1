@@ -65,7 +65,15 @@ ishlatgan ma'qul: sinov to'lovlari haqiqiy hisobotlarga aralashmaydi.
    Complete URL: `https://<domen>/payments/click/complete/`.
 3. `.env`: `PAYMENT_PROVIDERS=payme,click`, `CLICK_*` to'rt qiymat.
 4. `check_integrations` → «Click ✓» (imzo `CLICK_SECRET_KEY` bilan mos).
-5. Click texnik yordamidan servisni sinov rejimida tekshirishni so'rang yoki kichik summali
+5. **O'zimizning tomonni sinash** (12 qadam: imzo, summa, bekor qilish, takroriy so'rov, yakunlash):
+   ```bash
+   python manage.py click_sandbox          # ichki, bazada iz qoldirmaydi
+   python manage.py click_sandbox --live   # SITE_URL ga tarmoq orqali — domen va HTTPS ham tekshiriladi
+   python manage.py click_sandbox --keep   # Click vositasi uchun sinov buyurtmasi va qiymatlar
+   python manage.py click_sandbox --cleanup
+   ```
+   `--live` sinov buyurtmasi yaratadi va oxirida o'chiradi; birinchi tasdiqlangan ustaga xabar borishi mumkin.
+6. Click texnik yordamidan servisni sinov rejimida tekshirishni so'rang yoki kichik summali
    haqiqiy to'lov qiling: buyurtma sahifasida «Click» → to'lov → bosqich holati «Ushlab turilibdi».
    Bekor qilish ssenariysi: to'lov sahifasida to'lamay chiqing — tranzaksiya admin'da bekor bo'ladi.
 
@@ -76,6 +84,10 @@ beriladi). Uzum bilan shartnomadan keyin olingan hujjat bilan quyidagilarni soli
 farq bo'lsa kodni to'g'rilang: endpoint nomlari (`check`, `create`, `confirm`, `reverse`,
 `status`), so'rov va javob maydonlari, xato kodlari (`10001`…`10017`), avtorizatsiya, to'lov
 sahifasi havolasi. Shundan keyingina `PAYMENT_PROVIDERS` ga `uzum` qo'shing.
+
+Kodning o'z ichida izchilligini tekshirish: `python manage.py uzum_sandbox [--live | --keep | --cleanup]`
+(15 qadam: `check` → `create` → `confirm` → `reverse` va xato holatlar). Bu buyruqning o'tishi Uzum
+kutgan formatga moslikni **isbotlamaydi** — faqat rasmiy hujjat bilan solishtirish isbotlaydi.
 
 ## 5. Telegram bot
 
@@ -111,3 +123,20 @@ va Eskiz bilan** bir marta qo'lda o'tkazing:
 | 8 | Mijoz kafolat murojaati ochadi | Ustaga xabar, «Tuzatdim» → mijoz tasdiqlaydi |
 | 9 | Mijoz nizo ochadi | To'lov muzlaydi, admin hal qiladi |
 | 10 | Mijoz ustani qayta chaqiradi | Yangi buyurtma o'sha ustaga |
+
+### Ikki telefonda o'tkazish varaqasi
+
+Kerak: **A** — mijoz telefoni (Android/Chrome), **B** — usta telefoni (iPhone/Safari bo'lsa yaxshi), kompyuterda admin.
+Yuqoridagi 1–10 ssenariyni o'tkazayotganda telefonning o'zida quyidagilarni belgilang:
+
+- [ ] A: «Joylashuvimni aniqlash» ruxsat so'raydi; **rad etilganda** ham tuman tanlab davom etsa bo'ladi
+- [ ] A: SMS kod 1 daqiqada keladi, klaviatura raqamli ochiladi, iPhone kodni o'zi taklif qiladi
+- [ ] A: to'lov sahifasidan «orqaga» bosib qaytganda buyurtma buzilmaydi, qayta to'lash mumkin
+- [ ] A: kameradan olingan rasm yuklanadi (iPhone HEIC ham) va to'g'ri burilgan holda chiqadi
+- [ ] B: «Bosh ekranga qo'shish»dan keyin ilova ochiladi, bildirishnoma ekran qulflanganda ham keladi (iOS 16.4+)
+- [ ] B: Telegram'dagi «✋ Olish» bosilganda ikkinchi usta «allaqachon olingan» javobini ko'radi
+- [ ] A va B: yozishmada xabar ikkinchi telefonda sahifani yangilamasdan paydo bo'ladi
+- [ ] A: internet o'chirilganda «Internet aloqasi yo'q» sahifasi, yonganda tiklanadi
+- [ ] A va B: tungi rejimda va harf kattalashtirilganda (125%) tugmalar kesilmaydi
+- [ ] A: `/ru/` da xuddi shu yo'l — o'zbekcha qolib ketgan matn yo'q
+

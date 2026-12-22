@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-22 18:26+0500\n"
+"POT-Creation-Date: 2026-12-22 18:31+0500\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -562,8 +562,8 @@ msgstr "цены от %(price)s сум"
 msgid "Ariza bepul, pul ish bajarilgach ustaga o'tadi."
 msgstr "Заявка бесплатна, деньги переходят мастеру после выполнения работы."
 
-#: masters/seo.py:72 templates/orders/unsubscribe.html:19
-#: templates/result.html:15
+#: masters/seo.py:72 templates/404.html:10
+#: templates/orders/unsubscribe.html:19 templates/result.html:15
 msgid "Bosh sahifa"
 msgstr "Главная"
 
@@ -1600,7 +1600,7 @@ msgstr "Надёжные мастера для дома: сантехник, э�
 msgid "Usta topish"
 msgstr "Найти мастера"
 
-#: repair_service/pwa.py:59 templates/base.html:92
+#: repair_service/pwa.py:59 templates/404.html:11 templates/base.html:92
 #: templates/orders/customer.html:17 templates/orders/my_orders.html:4
 #: templates/orders/my_orders.html:10
 msgid "Mening buyurtmalarim"
@@ -2052,6 +2052,14 @@ msgstr "Telegram-бот ещё не настроен. Обратитесь к а
 #: telegram_bot/views.py:60
 msgid "Telegram uzildi. Xabarlar SMS orqali keladi."
 msgstr "Telegram отключён. Уведомления будут приходить по SMS."
+
+#: templates/404.html:3 templates/404.html:7
+msgid "Sahifa topilmadi"
+msgstr "Страница не найдена"
+
+#: templates/404.html:8
+msgid "Havola eskirgan yoki noto'g'ri yozilgan bo'lishi mumkin."
+msgstr "Возможно, ссылка устарела или введена с ошибкой."
 
 #: templates/admin/dispute_detail.html:3 templates/admin/disputes.html:3
 #: templates/admin/index.html:4 templates/admin/payouts_pending.html:4
