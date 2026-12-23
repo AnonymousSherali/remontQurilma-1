@@ -13,7 +13,7 @@
   {% for m in milestones %}
     <div class="milestone">
       <div>
-        <div style="font-weight:700">{{ m.position }}. {{ m.title }}</div>
+        <div style="font-weight:700">{{ m.position }}. {{ m.label }}</div>
         <span class="badge badge--{% if m.state == 'pending' %}pending_pay{% else %}{{ m.state }}{% endif %}">{{ m.get_state_display }}</span>
         {% if side == 'master' %}<span class="muted small">· {% translate "sizga" %} {{ m.master_amount|floatformat:0|intcomma }} ({% translate "komissiya" %} {{ m.fee_percent|floatformat:0 }}%)</span>{% endif %}
       </div>
@@ -29,7 +29,7 @@
               </div></form>
           {% elif m.can_release %}
             <form method="post" action="{% url 'repair_service:milestone_release' order.review_token m.pk %}"
-                  onsubmit="return confirm('{% translate "Bosqich bajarilganini tasdiqlaysizmi? Mablag' ustaga o'tadi." as q %}{{ q|escapejs }}')">{% csrf_token %}
+                  data-confirm="{% translate "Bosqich bajarilganini tasdiqlaysizmi? Mablag' ustaga o'tadi." %}">{% csrf_token %}
               <button class="btn btn--sm" style="margin-top:.35rem">{% translate "Bosqichni tasdiqlab, to'lash" %}</button></form>
           {% endif %}
         {% endif %}

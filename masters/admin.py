@@ -105,6 +105,31 @@ class MasterAdmin(ModelAdmin):
         ('Reyting', {'fields': ['rating_avg', 'reviews_count', 'created_at', 'updated_at'], 'classes': ['collapse']}),
     ]
 
+    # Pul va kirishga oid maydonlar: karta almashtirilsa ustaning puli boshqaga ketadi — faqat moliyachi
+    FINANCE_FIELDS = ('user', 'promoted_until', 'pro_until', 'payout_card', 'payout_holder')
+
+    def _can_edit_finance(self, request):
+        return request.user.has_perm('payments.change_payout')
+
+    def get_readonly_fields(self, request, obj=None):
+        fields = list(super().get_readonly_fields(request, obj))
+        return fields if self._can_edit_finance(request) else [*fields, *self.FINANCE_FIELDS, 'card_masked']
+
+    def get_fieldsets(self, request, obj=None):
+        fieldsets = super().get_fieldsets(request, obj)
+        if self._can_edit_finance(request):
+            return fieldsets
+        return [(title, {**options, 'fields': [('card_masked', 'payout_holder')]})
+                if title == "Pul o'tkazish" else (title, options) for title, options in fieldsets]
+
+    def has_approve_documents_permission(self, request):
+        return request.user.has_perms(['masters.change_master', 'masters.view_masterdocument'])
+
+    @display(description='Karta')
+    def card_masked(self, obj):
+        from payments.payouts import card_display
+        return card_display(obj.payout_card) if obj and obj.payout_card else '—'
+
     def get_queryset(self, request):
         return super().get_queryset(request).prefetch_related('categories')
 
@@ -182,7 +207,7 @@ class MasterAdmin(ModelAdmin):
             obj.id_status = new_status
             obj.save(update_fields=['id_status'])
 
-    @action(description='Hujjatlarni tasdiqlash (va profilni faollashtirish)', icon='badge')
+    @action(permissions=['approve_documents'], description='Hujjatlarni tasdiqlash (va profilni faollashtirish)', icon='badge')
     def approve_documents(self, request, queryset):
         count = 0
         for master in queryset.filter(id_status=Master.ID_PENDING):
@@ -200,7 +225,7 @@ class MasterAdmin(ModelAdmin):
             'Yandex xaritada ochish ↗</a>', obj.longitude, obj.latitude,
         )
 
-    @action(description='Tanlanganlarni tasdiqlash', icon='verified')
+    @action(permissions=['change'], description='Tanlanganlarni tasdiqlash', icon='verified')
     def verify(self, request, queryset):
         without_docs = queryset.exclude(id_status=Master.ID_APPROVED).count()
         updated = queryset.update(is_verified=True)
@@ -212,12 +237,12 @@ class MasterAdmin(ModelAdmin):
             messages.warning(request, f'{without_docs} tasining hujjatlari tekshirilmagan — saytda «Hujjatlari '
                                       'tekshirilgan» belgisi chiqmaydi.')
 
-    @action(description='Tasdiqni bekor qilish (saytdan yashirish)', icon='block')
+    @action(permissions=['change'], description='Tasdiqni bekor qilish (saytdan yashirish)', icon='block')
     def unverify(self, request, queryset):
         updated = queryset.update(is_verified=False)
         messages.warning(request, f'{updated} ta usta saytdan yashirildi.')
 
-    @action(description='Reytingni qayta hisoblash', icon='refresh')
+    @action(permissions=['change'], description='Reytingni qayta hisoblash', icon='refresh')
     def recalculate(self, request, queryset):
         for master in queryset:
             master.recalculate_rating()

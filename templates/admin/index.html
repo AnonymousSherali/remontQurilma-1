@@ -20,8 +20,8 @@
     {% endfor %}
   </div>
 
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-    {# --- So'nggi 7 kun --- #}
+  {% if can_orders or can_masters %}<div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+    {% if can_orders %}{# --- So'nggi 7 kun --- #}
     {% component "unfold/components/card.html" with title="Arizalar: so'nggi 7 kun" class="lg:col-span-2" %}
       <div style="display:flex;align-items:flex-end;gap:12px;height:180px">
         {% for d in chart_days %}
@@ -32,9 +32,9 @@
           </div>
         {% endfor %}
       </div>
-    {% endcomponent %}
+    {% endcomponent %}{% endif %}
 
-    {# --- Tasdiq kutayotgan ustalar --- #}
+    {% if can_masters %}{# --- Tasdiq kutayotgan ustalar --- #}
     {% component "unfold/components/card.html" with title="Tasdiq kutayotgan ustalar" %}
       {% for m in pending_masters %}
         <a href="{% url 'admin:masters_master_change' m.pk %}" class="flex justify-between gap-2 py-3" style="border-bottom:1px solid rgba(127,127,127,.15)">
@@ -47,10 +47,10 @@
       {% empty %}
         <p class="text-font-subtle-light">Hammasi ko'rib chiqilgan ✓</p>
       {% endfor %}
-    {% endcomponent %}
-  </div>
+    {% endcomponent %}{% endif %}
+  </div>{% endif %}
 
-  {# --- So'nggi arizalar --- #}
+  {% if can_orders %}{# --- So'nggi arizalar --- #}
   {% component "unfold/components/card.html" with title="So'nggi arizalar" %}
     <div style="overflow-x:auto">
       <table class="w-full" style="border-collapse:collapse">
@@ -77,6 +77,6 @@
         </tbody>
       </table>
     </div>
-  {% endcomponent %}
+  {% endcomponent %}{% endif %}
 </div>
 {% endblock %}

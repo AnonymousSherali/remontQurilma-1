@@ -88,21 +88,25 @@ def collect(days=30, now=None):
         c['percent'] = round(c['count'] / peak * 100)
 
     categories = []
+    avg_by_category = {r['order__category__name']: r['a'] for r in
+                       done_quotes.order_by().values('order__category__name').annotate(a=Avg('amount'))}
     done = Q(status__in=(SR.STATUS_COMPLETED, SR.STATUS_CONFIRMED))
     for row in (orders.order_by().values('category__name')
                 .annotate(n=Count('id'), done=Count('id', filter=done),
                           cancelled=Count('id', filter=Q(status=SR.STATUS_CANCELLED)))
                 .order_by('-n')[:12]):
-        avg = done_quotes.filter(order__category__name=row['category__name']).aggregate(a=Avg('amount'))['a']
+        avg = avg_by_category.get(row['category__name'])
         categories.append({'name': row['category__name'] or "Yo'nalishsiz", 'count': row['n'], 'done': row['done'],
                            'conversion': _percent(row['done'], row['n']), 'cancelled': row['cancelled'],
                            'avg': _money(avg) if avg else None})
 
     top_masters = []
+    gmv_by_master = {r['order__master_id']: r['s'] for r in
+                     done_quotes.order_by().values('order__master_id').annotate(s=Sum('amount'))}
     for row in (orders.filter(done, master__isnull=False).order_by()
                 .values('master', 'master__full_name', 'master__rating_avg')
                 .annotate(n=Count('id')).order_by('-n')[:10]):
-        gmv = done_quotes.filter(order__master_id=row['master']).aggregate(s=Sum('amount'))['s']
+        gmv = gmv_by_master.get(row['master'])
         top_masters.append({'id': row['master'], 'name': row['master__full_name'], 'done': row['n'],
                             'gmv': _money(gmv), 'rating': row['master__rating_avg']})
 

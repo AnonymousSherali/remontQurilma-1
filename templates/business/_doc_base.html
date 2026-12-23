@@ -8,7 +8,7 @@
 <div class="container section doc-wrap">
   <div class="doc-actions no-print">
     <a href="{{ order.get_customer_url }}" class="btn btn--ghost btn--sm">← {% blocktranslate with id=order.pk %}Buyurtma #{{ id }}{% endblocktranslate %}</a>
-    <button type="button" class="btn btn--primary btn--sm" onclick="window.print()">🖨 {% translate "Chop etish / PDF" %}</button>
+    <button type="button" class="btn btn--primary btn--sm" data-print>🖨 {% translate "Chop etish / PDF" %}</button>
   </div>
   <article class="doc card">
     {% block doc %}{% endblock %}

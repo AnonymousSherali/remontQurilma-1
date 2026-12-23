@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% load i18n %}
+{% block title %}{% translate "Sahifa topilmadi" %}{% endblock %}
+{% block content %}
+<div class="container section" style="text-align:center;max-width:560px">
+  <div style="font-size:3rem" aria-hidden="true">🔎</div>
+  <h1>{% translate "Sahifa topilmadi" %}</h1>
+  <p class="lead">{% translate "Havola eskirgan yoki noto'g'ri yozilgan bo'lishi mumkin." %}</p>
+  <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
+    <a class="btn btn--primary" href="{% url 'repair_service:index' %}">{% translate "Bosh sahifa" %}</a>
+    <a class="btn" href="{% url 'repair_service:my_orders' %}">{% translate "Mening buyurtmalarim" %}</a>
+  </div>
+</div>
+{% endblock %}

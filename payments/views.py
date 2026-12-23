@@ -84,10 +84,14 @@ def demo_purchase(request, purchase_id):
         raise Http404
     purchase = get_object_or_404(Purchase, pk=purchase_id, master=_master_or_404(request))
     if request.method == 'POST':
-        if purchase.status == Purchase.STATUS_PENDING:
-            Payment.objects.create(purchase=purchase, provider=Payment.PROVIDER_DEMO, amount=purchase.amount,
-                                   state=Payment.STATE_PERFORMED)
-            tariffs.activate(purchase)
+        with transaction.atomic():   # ikki marta bosilsa — bitta to'lov
+            purchase = Purchase.objects.select_for_update().get(pk=purchase.pk)
+            pending = purchase.status == Purchase.STATUS_PENDING
+            if pending:
+                Payment.objects.create(purchase=purchase, provider=Payment.PROVIDER_DEMO, amount=purchase.amount,
+                                       state=Payment.STATE_PERFORMED)
+                tariffs.activate(purchase)
+        if pending:
             messages.success(request, _('Tarif faollashtirildi.'))
         return redirect('payments:tariffs')
     plan = tariffs.get_plan(purchase.plan)

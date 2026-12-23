@@ -21,7 +21,7 @@
       {% endif %}
     </div>
     {% if needs_quote %}<div class="alert alert--info">🧾 {% translate "Ishni boshlashdan oldin pastda narx taklif qiling — mijoz rozi bo'lgach davom etasiz." %}</div>{% endif %}
-    {% if blocked_by %}<div class="alert alert--warning">⏳ {% translate "Keyingi bosqichga o'tish uchun mijoz quyidagini to'lashi kerak" %}: {% for m in blocked_by %}{{ m.title }}{% if not forloop.last %}, {% endif %}{% endfor %}. {% translate "Bu sizning kafolatingiz — bepul ishlab qolmaysiz." %}</div>{% endif %}
+    {% if blocked_by %}<div class="alert alert--warning">⏳ {% translate "Keyingi bosqichga o'tish uchun mijoz quyidagini to'lashi kerak" %}: {% for m in blocked_by %}{{ m.label }}{% if not forloop.last %}, {% endif %}{% endfor %}. {% translate "Bu sizning kafolatingiz — bepul ishlab qolmaysiz." %}</div>{% endif %}
     {% if order.status == 'disputed' %}<div class="alert alert--error">{% translate "Mijoz nizo ochdi. Administrator siz bilan bog'lanadi; to'lovlar muzlatilgan." %}</div>{% endif %}
     {% include "partials/order_timeline.html" with timeline=timeline live=True %}
   </div>
@@ -31,7 +31,7 @@
   <div class="order-grid">
     <div style="display:grid;gap:1.25rem">
       <section class="card">
-        <div class="card__title">{% translate "Narx va to'lov" %}</div>
+        <h2 class="card__title">{% translate "Narx va to'lov" %}</h2>
         {% if quote_form %}
           {% if quote and quote.status == 'proposed' %}<div class="alert alert--info">{% blocktranslate with amount=quote.amount|floatformat:0|intcomma %}Taklifingiz ({{ amount }} so'm) mijoz javobini kutmoqda. Kerak bo'lsa o'zgartiring.{% endblocktranslate %}</div>{% endif %}
           {% if quote and quote.status == 'rejected' %}<div class="alert alert--warning">{% translate "Mijoz oldingi narxni rad etdi. Yangi taklif yuboring." %}</div>{% endif %}
@@ -55,7 +55,7 @@
 
       {% if order.status == 'completed' or order.status == 'confirmed' %}
       <section class="card">
-        <div class="card__title">{% translate "Mijozga havola" %}</div>
+        <h2 class="card__title">{% translate "Mijozga havola" %}</h2>
         <p class="muted small" style="margin-top:0">{% translate "Mijoz SMS oladi. Kerak bo'lsa, bu havolani o'zingiz ham yuboring — u natijani tasdiqlab, sizni baholaydi." %}</p>
         <div class="copy-box">
           <input type="text" id="cust-link" value="{{ customer_link }}" readonly aria-label="{% translate 'Havola' %}">
@@ -73,7 +73,7 @@
       {% include "orders/_photos.html" with hint=photo_hint %}
 
       <section class="card">
-        <div class="card__title">{% translate "Tarix" %}</div>
+        <h2 class="card__title">{% translate "Tarix" %}</h2>
         <ul class="events">
           {% for e in events %}<li><time>{{ e.created_at|date:"d.m H:i" }}</time><span><strong>{{ e.get_status_display }}</strong> · {{ e.get_actor_display }}{% if e.note %} — {{ e.note }}{% endif %}</span></li>{% endfor %}
         </ul>
@@ -83,7 +83,7 @@
     <aside style="display:grid;gap:1.25rem">
       {% if can_set_visit or order.visit_at or preferred_label %}
       <section class="card" id="vaqt">
-        <div class="card__title">🕒 {% translate "Kelish vaqti" %}</div>
+        <h2 class="card__title">🕒 {% translate "Kelish vaqti" %}</h2>
         {% if order.visit_at %}<p style="margin:0 0 .5rem;font-weight:800;font-size:1.1rem">{{ order.visit_at|date:"j-F, H:i" }}</p>{% endif %}
         {% if preferred_label %}<p class="muted small" style="margin:0 0 .5rem">{% translate "Mijozga qulay" %}: <strong>{{ preferred_label }}</strong></p>{% endif %}
         {% if can_set_visit %}
@@ -100,7 +100,7 @@
       </section>
       {% endif %}
       <section class="card">
-        <div class="card__title">{% translate "Mijoz" %}</div>
+        <h2 class="card__title">{% translate "Mijoz" %}</h2>
         <dl class="kv">
           <dt>{% translate "Ism" %}</dt><dd>{{ order.name }}</dd>
           <dt>{% translate "Telefon" %}</dt><dd><a href="tel:{{ order.phone }}">{{ order.phone|phone }}</a></dd>
@@ -113,7 +113,7 @@
       </section>
       {% if can_cancel %}
         <form method="post" action="{% url 'masters:request_action' order.pk 'cancel' %}"
-              onsubmit="return confirm('{% translate "Buyurtmani bekor qilasizmi?" as q %}{{ q|escapejs }}')">{% csrf_token %}
+              data-confirm="{% translate "Buyurtmani bekor qilasizmi?" %}">{% csrf_token %}
           <button class="btn btn--danger btn--block">{% translate "Buyurtmadan voz kechish" %}</button></form>
       {% else %}
         <p class="muted small">{% translate "Joyga kelgandan keyin buyurtmani bir tomonlama bekor qilib bo'lmaydi. Muammo bo'lsa administratorga qo'ng'iroq qiling" %}: <a href="tel:{{ SITE.phone }}">{{ SITE.phone_display }}</a></p>

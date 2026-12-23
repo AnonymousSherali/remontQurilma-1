@@ -65,7 +65,7 @@ class Command(BaseCommand):
 
 
 def _alert_staff(failed):
-    """Administratorlar Telegram chatiga — bir xil xato haqida soatiga bir martadan ko'p emas."""
+    """Administratorlar Telegram chatiga — bir xil xato haqida 6 soatda bir martadan ko'p emas."""
     from django.conf import settings
     from django.core.cache import cache
     chat_id = getattr(settings, 'TELEGRAM_CHAT_ID', '')

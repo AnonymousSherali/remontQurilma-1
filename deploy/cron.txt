@@ -4,9 +4,12 @@ SHELL=/bin/bash
 APP=/srv/techservice/app
 PY=/srv/techservice/venv/bin/python
 
+# .env ni Django o'zi o'qiydi — «source .env» kerak emas
 # Har soatda: avtomatik tasdiqlash, mablag'ni chiqarish, kafolat, tashrif eslatmalari
-5 * * * *   cd $APP && set -a && source .env && set +a && $PY manage.py process_orders >> /srv/techservice/logs/cron.log 2>&1
+5 * * * *   cd $APP && $PY manage.py process_orders >> /srv/techservice/logs/cron.log 2>&1
 # Har kuni: eskirgan sessiyalarni tozalash
-15 3 * * *  cd $APP && set -a && source .env && set +a && $PY manage.py clearsessions
+15 3 * * *  cd $APP && $PY manage.py clearsessions
 # Har kuni: zaxira nusxa
 30 3 * * *  $APP/deploy/scripts/backup.sh >> /srv/techservice/logs/backup.log 2>&1
+# Har oyning 1-kuni: oxirgi zaxirani vaqtinchalik bazaga tiklab ko'rish
+0 5 1 * *   $APP/deploy/scripts/restore_check.sh >> /srv/techservice/logs/backup.log 2>&1

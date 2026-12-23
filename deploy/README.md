@@ -63,7 +63,8 @@ SMS_BACKEND=eskiz
 ```
 
 ```bash
-sudo -u techservice bash -c 'set -a; source .env; set +a; \
+# .env ni Django o'zi o'qiydi; «source .env» qilmang — bo'sh joyli qiymatlarda to'xtab qoladi
+sudo -u techservice bash -c '\
   /srv/techservice/venv/bin/python manage.py migrate && \
   /srv/techservice/venv/bin/python manage.py setup_roles && \
   /srv/techservice/venv/bin/python manage.py collectstatic --noinput && \
@@ -103,12 +104,28 @@ techservice ALL=NOPASSWD: /bin/systemctl reload techservice
 sudo -u techservice crontab -e     # deploy/cron.txt dagi qatorlarni qo'shing
 ```
 
-Zaxira server bilan birga yo'qolmasligi uchun `backup.sh` oxiridagi `rclone` qatorini
-yoqing (Google Drive, S3, boshqa server). **Zaxirani oyda bir marta tiklab ko'ring.**
+`backup.sh` har nusxani o'sha zahoti o'qib tekshiradi; xato bo'lsa eski nusxalarga tegmaydi.
+Docker'da buni alohida `backup` xizmati har kuni bajaradi, nusxalar `./backups/` papkasida.
 
-### Zaxiradan tiklash
+Zaxira server bilan birga yo'qolmasligi uchun `backup.sh` oxiridagi `rclone` qatorini
+yoqing (Google Drive, S3, boshqa server). 
+
+### Tiklash mashqi (oyda bir marta, cron'da bor)
 
 ```bash
+sudo -u postgres psql -c "ALTER ROLE techservice CREATEDB;"      # bir marta
+sudo -u techservice /srv/techservice/app/deploy/scripts/restore_check.sh
+docker compose exec backup sh /scripts/restore_check.sh          # Docker'da
+```
+
+Oxirgi nusxani alohida vaqtinchalik bazaga tiklaydi, qatorlar sonini haqiqiy baza bilan yonma-yon
+ko'rsatadi, ilova shu baza bilan ochilishini tekshiradi va vaqtinchalik bazani o'chiradi. Haqiqiy
+bazaga yozmaydi. Oxirida «✓ Zaxiradan tiklash ishlaydi» chiqishi kerak.
+
+### Haqiqiy tiklash (falokatdan keyin)
+
+```bash
+DATABASE_URL=postgres://techservice:PAROL@127.0.0.1:5432/techservice   # .env dagi qiymat
 sudo systemctl stop techservice
 sudo -u postgres dropdb techservice && sudo -u postgres createdb -O techservice techservice
 sudo -u techservice pg_restore --no-owner --dbname="$DATABASE_URL" /srv/techservice/backups/db_YYYY-MM-DD_HHMM.dump
@@ -139,7 +156,8 @@ sudo -u techservice /srv/techservice/app/deploy/scripts/deploy.sh
    interval 5 daqiqa, ogohlantirish — Telegram yoki email. 503 = baza yoki kesh ishlamayapti.
 2. **Saytdagi xatolar** — [sentry.io](https://sentry.io) da *Django* loyihasi oching, DSN ni
    `.env` ga `SENTRY_DSN=...` qilib yozing va qayta ishga tushiring (`sentry-sdk`
-   `requirements-prod.txt` da bor). Telefon, IP va cookie yuborilmaydi (`send_default_pii=False`).
+   `requirements-prod.txt` da bor). IP, cookie, forma ma'lumotlari va o'zgaruvchilar qiymati
+   yuborilmaydi; matndagi telefon raqamlari va maxfiy havola kalitlari yashiriladi (`config/sentry.py`).
    Tekshirish: `python manage.py shell -c "import sentry_sdk; sentry_sdk.capture_message('sinov')"`.
 3. **Soatlik cron** — biror qadam xato bersa, `TELEGRAM_CHAT_ID` chatiga «🚨 process_orders xato
    bilan tugadi» xabari keladi (bir xil xato — 6 soatda bir marta), qolgan qadamlar baribir bajariladi.

@@ -32,7 +32,7 @@
 
       {% if quote %}
       <section class="card">
-        <div class="card__title">{% translate "Narx va to'lov" %}</div>
+        <h2 class="card__title">{% translate "Narx va to'lov" %}</h2>
         {% if quote.status == 'proposed' %}
           <p style="margin:0 0 .25rem">{% translate "Usta taklif qilgan narx" %}:</p>
           <div style="font-size:1.8rem;font-weight:800">{{ quote.amount|floatformat:0|intcomma }} {% translate "so'm" %}</div>
@@ -56,17 +56,17 @@
         {% endif %}
       </section>
       {% elif order.master %}
-      <section class="card"><div class="card__title">{% translate "Narx va to'lov" %}</div>
+      <section class="card"><h2 class="card__title">{% translate "Narx va to'lov" %}</h2>
         <p class="muted" style="margin:0">{% translate "Usta muammoni ko'rib chiqib, narx taklif qiladi. Rozi bo'lmaguningizcha ish boshlanmaydi." %}</p></section>
       {% endif %}
 
       {% if can_act and actions %}
       <section class="card">
-        <div class="card__title">{% translate "Amallar" %}</div>
+        <h2 class="card__title">{% translate "Amallar" %}</h2>
         <div style="display:flex;gap:.5rem;flex-wrap:wrap">
           {% for action, label in actions %}{% if action != 'dispute' %}
             <form method="post" action="{% url 'repair_service:order_action' order.review_token action %}"
-                  {% if action != 'confirm' %}onsubmit="return confirm('{{ label|escapejs }}?')"{% endif %}>{% csrf_token %}
+                  {% if action != 'confirm' %}data-confirm="{{ label }}?"{% endif %}>{% csrf_token %}
               <button class="btn {% if action == 'confirm' %}btn--primary btn--lg{% endif %}">{{ label }}</button>
             </form>
           {% endif %}{% endfor %}
@@ -88,7 +88,7 @@
 
       {% if order.is_business %}
       <section class="card" id="hujjatlar">
-        <div class="card__title">🏢 {{ order.company_name }} · {% translate "STIR" %} {{ order.company_inn }}</div>
+        <h2 class="card__title">🏢 {{ order.company_name }} · {% translate "STIR" %} {{ order.company_inn }}</h2>
         <ul class="events">
           {% for m in milestones %}{% if m.payments.all %}{% for p in m.payments.all %}{% if p.provider == 'bank' %}<li><time>{{ p.created_at|date:"d.m" }}</time><span><a href="{% url 'repair_service:invoice' order.review_token m.pk %}">{% translate "Schyot" %} TS-{{ order.pk }}-{{ m.position }}</a> · {{ m.amount_due|floatformat:0|intcomma }} {% translate "so'm" %} · {% if m.state == 'pending' %}{% translate "to'lov kutilmoqda" %}{% else %}✓ {% translate "to'langan" %}{% endif %}</span></li>{% endif %}{% endfor %}{% endif %}{% endfor %}
           {% if order.status == 'confirmed' %}<li><time>✓</time><span><a href="{% url 'repair_service:act' order.review_token %}">{% translate "Bajarilgan ishlar dalolatnomasi" %}</a></span></li>{% endif %}
@@ -105,7 +105,7 @@
 
       {% if referral %}
       <section class="card referral" id="taklif">
-        <div class="card__title">🎁 {% translate "Do'stingizga ustani tavsiya qiling" %}</div>
+        <h2 class="card__title">🎁 {% translate "Do'stingizga ustani tavsiya qiling" %}</h2>
         <p class="muted small" style="margin-top:0">{% blocktranslate with p=referral.percent|floatformat:0 m=referral.max|floatformat:0|intcomma %}Do'stingiz birinchi buyurtmasida {{ p }}% chegirma oladi (ko'pi bilan {{ m }} so'm). Uning buyurtmasi bajarilsa — sizga ham keyingi buyurtmaga chegirma kodi keladi.{% endblocktranslate %}</p>
         <div class="copy-box">
           <input type="text" id="ref-link" value="{{ referral.link }}" readonly aria-label="{% translate 'Havola' %}">
@@ -130,7 +130,7 @@
       {% endif %}
 
       <section class="card">
-        <div class="card__title">{% translate "Tarix" %}</div>
+        <h2 class="card__title">{% translate "Tarix" %}</h2>
         <ul class="events">
           {% for e in events %}<li><time>{{ e.created_at|date:"d.m H:i" }}</time><span><strong>{{ e.get_status_display }}</strong> · {{ e.get_actor_display }}{% if e.note %} — {{ e.note }}{% endif %}</span></li>{% endfor %}
         </ul>
@@ -139,7 +139,7 @@
 
     <aside style="display:grid;gap:1.25rem">
       <section class="card">
-        <div class="card__title">{% translate "Usta" %}</div>
+        <h2 class="card__title">{% translate "Usta" %}</h2>
         {% if order.master %}
           <div style="display:flex;gap:.75rem;align-items:center">
             <div class="avatar">{% if order.master.photo %}<img src="{{ order.master.photo.url }}" alt="">{% else %}{{ order.master.initials }}{% endif %}</div>
@@ -160,7 +160,7 @@
         {% endif %}
       </section>
       <section class="card">
-        <div class="card__title">{% translate "Buyurtma" %}</div>
+        <h2 class="card__title">{% translate "Buyurtma" %}</h2>
         <dl class="kv">
           {% if order.catalog_item %}<dt>{% translate "Xizmat" %}</dt><dd>{{ order.catalog_item|tr:"name" }}{% if order.quantity > 1 %} × {{ order.quantity }}{% endif %}</dd>
             {% if estimate %}<dt>{% translate "Taxminiy narx" %}</dt><dd>{{ estimate|floatformat:0|intcomma }} {% translate "so'm" %}{% if order.catalog_item.price_type == 'from' %} {% translate "dan" %}{% endif %}</dd>{% endif %}{% endif %}
@@ -175,9 +175,9 @@
       {% if tg_link %}
       <section class="card">
         {% if order.telegram_chat_id %}
-          <div class="card__title">✈️ Telegram</div><p class="muted" style="margin:0">{% translate "Xabarlar Telegram'ga keladi." %}</p>
+          <h2 class="card__title">✈️ Telegram</h2><p class="muted" style="margin:0">{% translate "Xabarlar Telegram'ga keladi." %}</p>
         {% else %}
-          <div class="card__title">✈️ {% translate "Telegram'da kuzatish" %}</div>
+          <h2 class="card__title">✈️ {% translate "Telegram'da kuzatish" %}</h2>
           <p class="muted small" style="margin-top:0">{% translate "Holat o'zgarishlari SMS o'rniga Telegram'ga keladi." %}</p>
           <a class="btn btn--block" href="{{ tg_link }}" target="_blank" rel="noopener">{% translate "Botni ochish" %}</a>
         {% endif %}
@@ -185,7 +185,7 @@
       {% endif %}
       {% if promo or promo_can_change %}
       <section class="card" id="promo">
-        <div class="card__title">🎟 {% translate "Promo-kod" %}</div>
+        <h2 class="card__title">🎟 {% translate "Promo-kod" %}</h2>
         {% if promo %}
           <p style="margin:0"><strong>{{ promo.promo.code }}</strong>{% if promo_discount %} — {% blocktranslate with d=promo_discount|floatformat:0|intcomma %}chegirma {{ d }} so'm{% endblocktranslate %}{% else %} — <span class="muted small">{% translate "chegirma narx kelishilgach onlayn to'lovda hisoblanadi" %}</span>{% endif %}</p>
           {% if promo_can_change %}<form method="post" action="{% url 'repair_service:promo_apply' order.review_token %}" style="margin-top:.5rem">{% csrf_token %}<button class="btn btn--sm btn--ghost" name="remove" value="1">{% translate "Olib tashlash" %}</button></form>{% endif %}
@@ -199,7 +199,7 @@
       {% endif %}
       {% if can_act %}
       <section class="card" id="aksiyalar">
-        <div class="card__title">📣 {% translate "Aksiyalar" %}</div>
+        <h2 class="card__title">📣 {% translate "Aksiyalar" %}</h2>
         <p class="muted small" style="margin-top:0">{% if marketing_on %}{% translate "Aksiya va chegirmalar haqida xabar olasiz." %}{% else %}{% translate "Chegirmalar va aksiyalar haqida kamdan-kam xabar yuboramiz." %}{% endif %}</p>
         <form method="post" action="{% url 'repair_service:marketing_toggle' order.review_token %}">{% csrf_token %}
           {% if marketing_on %}<button class="btn btn--sm btn--ghost">{% translate "Obunani bekor qilish" %}</button>
@@ -209,7 +209,7 @@
       {% endif %}
       {% if can_act and WEBPUSH_PUBLIC_KEY %}
       <section class="card">
-        <div class="card__title">🔔 {% translate "Bildirishnomalar" %}</div>
+        <h2 class="card__title">🔔 {% translate "Bildirishnomalar" %}</h2>
         <p class="muted small" style="margin-top:0">{% translate "Usta qabul qilganda, kelganda va yozganda shu brauzerga xabar keladi." %}</p>
         <button type="button" class="btn btn--block" data-push data-scope="customer" data-token="{{ order.review_token }}" hidden>🔔 {% translate "Bildirishnomalarni yoqish" %}</button>
       </section>

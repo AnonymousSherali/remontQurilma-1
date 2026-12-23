@@ -73,6 +73,7 @@ INSTALLED_APPS = [
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
     'whitenoise.middleware.WhiteNoiseMiddleware',  # /static/ — nginx bo'lmasa ham (Docker)
+    'config.security.SecurityHeadersMiddleware',   # CSP va Permissions-Policy
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.locale.LocaleMiddleware',  # til: /ru/ prefiksi yoki tanlangan til
     'django.middleware.common.CommonMiddleware',
@@ -146,6 +147,9 @@ elif os.environ.get('DJANGO_CACHE') == 'db':
 else:
     CACHES = {'default': {'BACKEND': 'django.core.cache.backends.locmem.LocMemCache'}}
 
+# Parol terib topishdan himoya (master va admin kirishi)
+AUTHENTICATION_BACKENDS = ['config.security.ThrottledModelBackend']
+
 # --- Password validation ---
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
@@ -169,10 +173,10 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATICFILES_DIRS = [BASE_DIR / 'static']
 STATIC_ROOT = BASE_DIR / 'staticfiles'
-# Siqilgan (gzip/brotli) statik fayllar; manifestsiz — testlar collectstatic talab qilmaydi
+# Siqilgan va nomi xeshlangan statik fayllar (config/storage.py)
 STORAGES = {
     'default': {'BACKEND': 'django.core.files.storage.FileSystemStorage'},
-    'staticfiles': {'BACKEND': 'whitenoise.storage.CompressedStaticFilesStorage'},
+    'staticfiles': {'BACKEND': 'config.storage.StaticStorage'},
 }
 
 MEDIA_URL = '/media/'
@@ -223,7 +227,9 @@ LOGGING = {
 }
 
 # --- Xatolar monitoringi (ixtiyoriy): SENTRY_DSN berilsa va sentry-sdk o'rnatilgan bo'lsa ---
-# Shaxsiy ma'lumot (telefon, IP, cookie) yuborilmaydi: send_default_pii=False.
+# IP, cookie va so'rov tanasi yuborilmaydi (send_default_pii, max_request_body_size), funksiya
+# o'zgaruvchilari ham (ularda mijoz telefoni bo'lishi mumkin). Matnlardagi telefon va buyurtma
+# kalitlari before_send'da yashiriladi (config/sentry.py).
 SENTRY_DSN = os.environ.get('SENTRY_DSN', '')
 if SENTRY_DSN:
     try:
@@ -231,8 +237,10 @@ if SENTRY_DSN:
     except ImportError:  # pragma: no cover — requirements-prod.txt da bor
         sentry_sdk = None
     if sentry_sdk is not None:
+        from config.sentry import scrub
         sentry_sdk.init(
-            dsn=SENTRY_DSN, send_default_pii=False,
+            dsn=SENTRY_DSN, send_default_pii=False, include_local_variables=False,
+            max_request_body_size='never', before_send=scrub, before_send_transaction=scrub,
             environment=os.environ.get('SENTRY_ENVIRONMENT', 'production'),
             traces_sample_rate=float(os.environ.get('SENTRY_TRACES_SAMPLE_RATE', '0')),
         )
@@ -390,6 +398,12 @@ DATA_UPLOAD_MAX_MEMORY_SIZE = 5 * 1024 * 1024
 from django.urls import reverse_lazy  # noqa: E402
 from django.utils.text import format_lazy  # noqa: E402
 
+
+def _can(perm):
+    """Yon menyu bandi faqat shu huquqi bor xodimga ko'rinadi."""
+    return lambda request: request.user.has_perm(perm)
+
+
 UNFOLD = {
     'SITE_TITLE': 'TechService admin',
     'SITE_HEADER': 'TechService',
@@ -398,6 +412,7 @@ UNFOLD = {
     'SITE_SYMBOL': 'handyman',
     'SHOW_HISTORY': True,
     'SHOW_VIEW_ON_SITE': True,
+    'LOGIN': {'form': 'config.security.AdminLoginForm'},
     'DASHBOARD_CALLBACK': 'config.dashboard.dashboard_callback',
     'COLORS': {
         'primary': {
@@ -414,17 +429,17 @@ UNFOLD = {
                 'title': 'Asosiy',
                 'items': [
                     {'title': 'Boshqaruv paneli', 'icon': 'dashboard', 'link': reverse_lazy('admin:index')},
-                    {'title': 'Statistika', 'icon': 'monitoring', 'link': reverse_lazy('admin_stats')},
+                    {'title': 'Statistika', 'permission': _can('payments.view_payment'), 'icon': 'monitoring', 'link': reverse_lazy('admin_stats')},
                     {
-                        'title': 'Yordam', 'icon': 'support_agent', 'link': reverse_lazy('admin_support'),
+                        'title': 'Yordam', 'permission': _can('repair_service.view_supportthread'), 'icon': 'support_agent', 'link': reverse_lazy('admin_support'),
                         'badge': 'config.dashboard.badge_support',
                     },
                     {
-                        'title': 'Nizolar', 'icon': 'gavel', 'link': reverse_lazy('admin_disputes'),
+                        'title': 'Nizolar', 'permission': _can('repair_service.view_servicerequest'), 'icon': 'gavel', 'link': reverse_lazy('admin_disputes'),
                         'badge': 'config.dashboard.badge_disputes',
                     },
                     {
-                        'title': 'Arizalar', 'icon': 'assignment',
+                        'title': 'Arizalar', 'permission': _can('repair_service.view_servicerequest'), 'icon': 'assignment',
                         'link': reverse_lazy('admin:repair_service_servicerequest_changelist'),
                         'badge': 'config.dashboard.badge_new_requests',
                     },
@@ -434,17 +449,17 @@ UNFOLD = {
                 'title': 'Ustalar',
                 'items': [
                     {
-                        'title': 'Ustalar', 'icon': 'engineering',
+                        'title': 'Ustalar', 'permission': _can('masters.view_master'), 'icon': 'engineering',
                         'link': reverse_lazy('admin:masters_master_changelist'),
                         'badge': 'config.dashboard.badge_pending_masters',
                     },
-                    {'title': 'Kategoriyalar', 'icon': 'category',
+                    {'title': 'Kategoriyalar', 'permission': _can('masters.view_category'), 'icon': 'category',
                      'link': reverse_lazy('admin:masters_category_changelist')},
-                    {'title': 'Baholar', 'icon': 'star', 'link': reverse_lazy('admin:masters_review_changelist')},
-                    {"title": "O'quv darslari", 'icon': 'school', 'link': reverse_lazy('admin:masters_lesson_changelist')},
-                    {'title': 'Ish rasmlari', 'icon': 'photo_library',
+                    {'title': 'Baholar', 'permission': _can('masters.view_review'), 'icon': 'star', 'link': reverse_lazy('admin:masters_review_changelist')},
+                    {"title": "O'quv darslari", 'permission': _can('masters.view_lesson'), 'icon': 'school', 'link': reverse_lazy('admin:masters_lesson_changelist')},
+                    {'title': 'Ish rasmlari', 'permission': _can('repair_service.view_orderphoto'), 'icon': 'photo_library',
                      'link': reverse_lazy('admin:repair_service_orderphoto_changelist')},
-                    {'title': 'Kafolat murojaatlari', 'icon': 'verified_user',
+                    {'title': 'Kafolat murojaatlari', 'permission': _can('repair_service.view_warrantyclaim'), 'icon': 'verified_user',
                      'link': reverse_lazy('admin:repair_service_warrantyclaim_changelist'),
                      'badge': 'config.dashboard.badge_escalated_claims'},
                 ],
@@ -452,48 +467,48 @@ UNFOLD = {
             {
                 'title': "To'lovlar",
                 'items': [
-                    {'title': 'Pul qaytarishlar', 'icon': 'currency_exchange',
+                    {'title': 'Pul qaytarishlar', 'permission': _can('payments.view_refund'), 'icon': 'currency_exchange',
                      'link': reverse_lazy('admin:payments_refund_changelist'),
                      'badge': 'config.dashboard.badge_refunds'},
-                    {"title": "To'lov bosqichlari", 'icon': 'account_balance_wallet',
+                    {"title": "To'lov bosqichlari", 'permission': _can('payments.view_milestone'), 'icon': 'account_balance_wallet',
                      'link': reverse_lazy('admin:payments_milestone_changelist')},
-                    {'title': "Ustalarga to'lanishi kerak", 'icon': 'payments',
+                    {'title': "Ustalarga to'lanishi kerak", 'permission': _can('payments.view_payout'), 'icon': 'payments',
                      'link': reverse_lazy('admin:payments_payout_pending'),
                      'badge': 'config.dashboard.badge_pending_payouts'},
-                    {'title': "O'tkazmalar tarixi", 'icon': 'history',
+                    {'title': "O'tkazmalar tarixi", 'permission': _can('payments.view_payout'), 'icon': 'history',
                      'link': reverse_lazy('admin:payments_payout_changelist')},
-                    {'title': 'Narx takliflari', 'icon': 'request_quote',
+                    {'title': 'Narx takliflari', 'permission': _can('payments.view_quote'), 'icon': 'request_quote',
                      'link': reverse_lazy('admin:payments_quote_changelist')},
-                    {'title': 'A/B testlar', 'icon': 'science',
+                    {'title': 'A/B testlar', 'permission': _can('repair_service.view_experiment'), 'icon': 'science',
                      'link': reverse_lazy('admin:repair_service_experiment_changelist')},
-                    {'title': 'Xabarnomalar', 'icon': 'campaign',
+                    {'title': 'Xabarnomalar', 'permission': _can('repair_service.view_campaign'), 'icon': 'campaign',
                      'link': reverse_lazy('admin:repair_service_campaign_changelist')},
-                    {'title': 'Promo-kodlar', 'icon': 'redeem',
+                    {'title': 'Promo-kodlar', 'permission': _can('payments.view_promocode'), 'icon': 'redeem',
                      'link': reverse_lazy('admin:payments_promocode_changelist')},
-                    {'title': 'Tarif xaridlari', 'icon': 'workspace_premium',
+                    {'title': 'Tarif xaridlari', 'permission': _can('payments.view_purchase'), 'icon': 'workspace_premium',
                      'link': reverse_lazy('admin:payments_purchase_changelist')},
-                    {"title": "Bank o'tkazmalari (schyot)", 'icon': 'request_page',
+                    {"title": "Bank o'tkazmalari (schyot)", 'permission': _can('payments.view_payment'), 'icon': 'request_page',
                      'link': format_lazy('{}?provider__exact=bank&state__exact=1',
                                          reverse_lazy('admin:payments_payment_changelist'))},
-                    {'title': 'Tranzaksiyalar', 'icon': 'receipt_long',
+                    {'title': 'Tranzaksiyalar', 'permission': _can('payments.view_payment'), 'icon': 'receipt_long',
                      'link': reverse_lazy('admin:payments_payment_changelist')},
-                    {'title': 'SMS kodlar', 'icon': 'sms', 'link': reverse_lazy('admin:otp_phonecode_changelist')},
+                    {'title': 'SMS kodlar', 'permission': _can('otp.view_phonecode'), 'icon': 'sms', 'link': reverse_lazy('admin:otp_phonecode_changelist')},
                 ],
             },
             {
                 'title': 'Sayt kontenti',
                 'items': [
-                    {'title': 'Narxlar', 'icon': 'sell', 'link': reverse_lazy('admin:repair_service_service_changelist')},
-                    {'title': 'Brendlar', 'icon': 'verified', 'link': reverse_lazy('admin:repair_service_brand_changelist')},
-                    {'title': "Sharhlar (qo'lda)", 'icon': 'reviews',
+                    {'title': 'Narxlar', 'permission': _can('repair_service.view_service'), 'icon': 'sell', 'link': reverse_lazy('admin:repair_service_service_changelist')},
+                    {'title': 'Brendlar', 'permission': _can('repair_service.view_brand'), 'icon': 'verified', 'link': reverse_lazy('admin:repair_service_brand_changelist')},
+                    {'title': "Sharhlar (qo'lda)", 'permission': _can('repair_service.view_testimonial'), 'icon': 'reviews',
                      'link': reverse_lazy('admin:repair_service_testimonial_changelist')},
                 ],
             },
             {
                 'title': 'Foydalanuvchilar',
                 'items': [
-                    {'title': 'Foydalanuvchilar', 'icon': 'person', 'link': reverse_lazy('admin:auth_user_changelist')},
-                    {'title': 'Guruhlar', 'icon': 'group', 'link': reverse_lazy('admin:auth_group_changelist')},
+                    {'title': 'Foydalanuvchilar', 'permission': _can('auth.view_user'), 'icon': 'person', 'link': reverse_lazy('admin:auth_user_changelist')},
+                    {'title': 'Guruhlar', 'permission': _can('auth.view_group'), 'icon': 'group', 'link': reverse_lazy('admin:auth_group_changelist')},
                 ],
             },
         ],

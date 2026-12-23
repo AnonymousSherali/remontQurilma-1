@@ -82,7 +82,7 @@
       {% else %}
         <div class="card empty">
           <div class="empty__icon">🔎</div>
-          <h3>{% translate "Bu hududda hozircha mos usta yo'q" %}</h3>
+          <h2 class="card__title">{% translate "Bu hududda hozircha mos usta yo'q" %}</h2>
           <p class="muted">{% translate "Radiusni kattalashtiring yoki ariza qoldiring — operatorimiz ustani o'zi topib beradi." %}</p>
           <div style="display:flex;gap:.5rem;justify-content:center;flex-wrap:wrap">
             {% if location_label and radius < 50 %}<a class="btn" href="?{% query_with querystring radius=50 %}">{% translate "50 km gacha kengaytirish" %}</a>{% endif %}

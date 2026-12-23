@@ -12,6 +12,7 @@ from datetime import timedelta
 
 from django.conf import settings
 from django.core.cache import cache
+from django.db.models import OuterRef, Subquery
 from django.urls import reverse
 from django.utils import timezone, translation
 from django.utils.html import escape
@@ -88,13 +89,11 @@ def reply(thread, user, text):
 
 
 def unanswered():
-    """Operator javobini kutayotgan suhbatlar (oxirgi xabar mijozdan)."""
-    result = []
-    for thread in SupportThread.objects.filter(is_closed=False).prefetch_related('messages')[:200]:
-        last = list(thread.messages.all())[-1:] or [None]
-        if last[0] is not None and not last[0].from_staff:
-            result.append(thread)
-    return result
+    """Operator javobini kutayotgan suhbatlar (oxirgi xabar mijozdan) — QuerySet."""
+    last = SupportMessage.objects.filter(thread=OuterRef('pk')).order_by('-created_at', '-pk')
+    return (SupportThread.objects.filter(is_closed=False)
+            .annotate(last_from_staff=Subquery(last.values('from_staff')[:1]))
+            .filter(last_from_staff=False))
 
 
 def _absolute(path):

@@ -22,7 +22,7 @@ def search_masters(*, category=None, lat=None, lng=None, radius_km=DEFAULT_RADIU
     from .schedule import off_today_ids
     # Dam olishdagi ustalar qidiruvda ko'rinmaydi
     qs = Master.objects.public().filter(is_available=True).exclude(pk__in=off_today_ids()).prefetch_related(
-        'categories')
+        'categories', 'days_off')
     if category is not None:
         qs = qs.filter(categories=category)
     if query:

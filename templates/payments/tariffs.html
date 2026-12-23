@@ -47,7 +47,7 @@
 
   {% if history %}
   <section class="card" style="margin-top:1.5rem">
-    <div class="card__title">{% translate "Xaridlar tarixi" %}</div>
+    <h2 class="card__title">{% translate "Xaridlar tarixi" %}</h2>
     <table class="price-table"><tbody>
       {% for p in history %}<tr><td>{{ p.paid_at|date:"d.m.Y" }} · {{ p.plan|upper }}</td><td>{{ p.amount|floatformat:0|intcomma }} {% translate "so'm" %}</td></tr>{% endfor %}
     </tbody></table>

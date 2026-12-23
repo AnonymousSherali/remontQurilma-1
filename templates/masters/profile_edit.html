@@ -32,7 +32,7 @@
     </form>
     {% if payouts %}
     <hr style="border:0;border-top:1px solid var(--line);margin:1.5rem 0">
-    <div class="card__title">{% translate "So'nggi o'tkazmalar" %}</div>
+    <h2 class="card__title">{% translate "So'nggi o'tkazmalar" %}</h2>
     <ul class="events">
       {% for p in payouts %}<li><time>{{ p.created_at|date:"d.m.Y" }}</time><span><strong>{{ p.amount|floatformat:0|intcomma }} {% translate "so'm" %}</strong> · {% blocktranslate count n=p.count %}{{ n }} ta to'lov{% plural %}{{ n }} ta to'lov{% endblocktranslate %}{% if p.card %} · •••• {{ p.card|slice:"-4:" }}{% endif %}</span></li>{% endfor %}
     </ul>

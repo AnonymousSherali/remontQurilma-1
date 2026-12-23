@@ -17,7 +17,7 @@
 <table class="doc-items">
   <thead><tr><th>№</th><th>{% translate "Ish / xizmat" %}</th><th>{% translate "Summa, so'm" %}</th></tr></thead>
   <tbody>
-    <tr><td>1</td><td>{% blocktranslate with id=order.pk %}Buyurtma #{{ id }}{% endblocktranslate %}{% if order.category %} — {{ order.category.name }}{% endif %}: {{ milestone.title }}{% if quote.note %}<br><span class="muted small">{{ quote.note }}</span>{% endif %}</td><td class="num">{{ milestone.amount_due|floatformat:0|intcomma }}</td></tr>
+    <tr><td>1</td><td>{% blocktranslate with id=order.pk %}Buyurtma #{{ id }}{% endblocktranslate %}{% if order.category %} — {{ order.category.name }}{% endif %}: {{ milestone.label }}{% if quote.note %}<br><span class="muted small">{{ quote.note }}</span>{% endif %}</td><td class="num">{{ milestone.amount_due|floatformat:0|intcomma }}</td></tr>
   </tbody>
   <tfoot>
     <tr><th colspan="2">{% translate "Jami to'lash kerak" %}</th><th class="num">{{ milestone.amount_due|floatformat:0|intcomma }}</th></tr>

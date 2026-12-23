@@ -1,6 +1,6 @@
 {% load static i18n ui %}<!DOCTYPE html>
 {% get_current_language as LANG %}
-<html lang="{{ LANG }}">
+<html lang="{{ LANG }}"{% if YANDEX_MAPS_API_KEY %} data-maps-key="{{ YANDEX_MAPS_API_KEY }}"{% endif %}>
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -28,9 +28,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="{{ SITE.name }}">
   {% if WEBPUSH_PUBLIC_KEY %}<meta name="webpush-key" content="{{ WEBPUSH_PUBLIC_KEY }}">{% endif %}
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" href="{% static 'fonts/manrope-latin-wght-normal.woff2' %}" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{% static 'css/app.css' %}">
   {% if jsonld %}{% jsonld jsonld %}{% endif %}
   {% block head %}{% endblock %}
@@ -86,7 +84,7 @@
           <p class="muted small" style="margin-top:1rem">{% translate "Uyingizdagi nosozliklar uchun tekshirilgan ustalar. Faqat haqiqiy mijozlar qoldirgan baholar. Pul ish bajarilgandagina ustaga o'tadi." %}</p>
         </div>
         <div>
-          <h4>{% translate "Mijozlarga" %}</h4>
+          <h2>{% translate "Mijozlarga" %}</h2>
           <ul>
             <li><a href="{% url 'masters:list' %}">{% translate "Usta topish" %}</a></li>
             <li><a href="{% url 'repair_service:catalog' %}">{% translate "Narxlar katalogi" %}</a></li>
@@ -96,7 +94,7 @@
           </ul>
         </div>
         <div>
-          <h4>{% translate "Ustalarga" %}</h4>
+          <h2>{% translate "Ustalarga" %}</h2>
           <ul>
             <li><a href="{% url 'masters:for_masters' %}">{% translate "Nega bizda ishlash kerak" %}</a></li>
             <li><a href="{% url 'masters:register' %}">{% translate "Ro'yxatdan o'tish" %}</a></li>
@@ -104,7 +102,7 @@
           </ul>
         </div>
         <div>
-          <h4>{% translate "Bog'lanish" %}</h4>
+          <h2>{% translate "Bog'lanish" %}</h2>
           <ul>
             <li><a href="tel:{{ SITE.phone }}">{{ SITE.phone_display }}</a></li>
             {% if SITE.telegram %}<li><a href="https://t.me/{{ SITE.telegram }}" rel="noopener">Telegram: @{{ SITE.telegram }}</a></li>{% endif %}
@@ -146,9 +144,6 @@
   <div class="toast-stack" aria-live="polite"></div>
 
   {{ js_i18n|json_script:"js-i18n" }}
-  <script>
-    window.TS_MAPS_URL = "https://api-maps.yandex.ru/2.1/?lang={% if LANG == 'ru' %}ru_RU{% else %}uz_UZ{% endif %}{% if YANDEX_MAPS_API_KEY %}&apikey={{ YANDEX_MAPS_API_KEY|urlencode }}{% endif %}";
-  </script>
   <script src="{% static 'js/app.js' %}" defer></script>
   {% block scripts %}{% endblock %}
 </body>

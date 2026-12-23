@@ -40,8 +40,8 @@ sayt (oferta, kontaktlar, narxlar ko'rinib turgan holda). Aniq ro'yxatni har bir
     `deploy/Caddyfile`.
   - **Qo'lda (systemd + nginx):** `deploy/README.md`.
 - [ ] `createsuperuser`, `webpush_keys`, `telegram_webhook`.
-- [ ] Zaxira: Docker'da `docker compose exec db pg_dump -U techservice techservice > zaxira.sql` ni cron'ga,
-      qo'lda o'rnatishda — `deploy/scripts/backup.sh`. **Tiklashni bir marta sinab ko'ring.**
+- [ ] Zaxira: Docker'da `backup` xizmati o'zi oladi (`./backups/`), qo'lda o'rnatishda — `deploy/cron.txt`.
+      Nusxalarni boshqa joyga ham ko'chiring va **`restore_check.sh` ni bir marta ishga tushiring** (`deploy/README.md`, 5-bo'lim).
 - [ ] Monitoring: `https://domen/healthz/` ni UptimeRobot yoki shunga o'xshash xizmatga qo'shing.
 
 ## 4. Kontent (2–3 kun)

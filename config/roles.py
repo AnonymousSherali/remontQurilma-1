@@ -67,19 +67,24 @@ ROLES = {
 }
 
 
-def setup():
-    """Guruhlarni yaratadi va huquqlarini ROLES bilan aynan bir xil qiladi. Qaytaradi: {nom: huquqlar soni}."""
+def setup(reset=False):
+    """Yo'q guruhlarni yaratadi. Mavjud guruhga tegmaydi — admin panelda qo'lda qilingan o'zgarish har
+    deploy'da yo'qolmasin; reset=True bo'lsa huquqlarni ROLES bilan aynan bir xil qiladi.
+    Qaytaradi: {nom: huquqlar soni}."""
     from django.contrib.auth.models import Group, Permission
 
     result = {}
     for name, models in ROLES.items():
+        group, created = Group.objects.get_or_create(name=name)
+        if not created and not reset:
+            result[name] = group.permissions.count()
+            continue
         perms = []
         for label, actions in models.items():
             app_label, model = label.split('.')
             for action in actions:
                 perms.append(Permission.objects.get(content_type__app_label=app_label,
                                                     codename=f'{action}_{model}'))
-        group, _created = Group.objects.get_or_create(name=name)
         group.permissions.set(perms)
         result[name] = len(perms)
     return result

@@ -10,3 +10,4 @@ private_media
 staticfiles
 e2e/artifacts
 .env
+/backups/

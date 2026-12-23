@@ -91,7 +91,7 @@ def send_sms(phone, text, background=False):
         try:
             backend.send(phone, text)
         except Exception:  # SMS xatosi asosiy jarayonni buzmasligi kerak
-            logger.exception('SMS yuborilmadi: %s', phone)
+            logger.exception('SMS yuborilmadi: %s…%s', phone[:6], phone[-2:])   # logda to'liq raqam qolmasin
             if not background:
                 raise
 

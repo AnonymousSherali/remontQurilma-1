@@ -208,7 +208,7 @@ def register(request):
         master.signup_source = 'taklif' if inviter else src.get('source', '')[:60]
         master.save(update_fields=['signup_source'])
         analytics.record(request, 'master_signup')
-        login(request, master.user, backend='django.contrib.auth.backends.ModelBackend')
+        login(request, master.user)
         messages.success(
             request,
             _("Ro'yxatdan o'tdingiz! Profilingiz administrator tekshiruvidan so'ng saytda ko'rinadi."),
@@ -222,7 +222,7 @@ def password_reset(request):
     if request.method == 'POST' and form.is_valid():
         user = form.save()
         otp.forget(request)
-        login(request, user, backend='django.contrib.auth.backends.ModelBackend')
+        login(request, user)
         messages.success(request, _('Parol yangilandi.'))
         return redirect('masters:dashboard')
     return render(request, 'masters/password_reset.html', {'form': form})
@@ -393,7 +393,8 @@ def work_schedule(request):
     off_form = DayOffForm()
     if request.method == 'POST':
         if request.POST.get('delete'):
-            DayOff.objects.filter(master=master, pk=request.POST['delete']).delete()
+            if request.POST['delete'].isdigit():
+                DayOff.objects.filter(master=master, pk=request.POST['delete']).delete()
             messages.info(request, _("Dam olish kuni o'chirildi."))
             return redirect('masters:work_schedule')
         if request.POST.get('form') == 'off':
@@ -620,10 +621,10 @@ def review_create(request, token):
     if not service_request.can_be_reviewed:
         return render(request, 'masters/review_unavailable.html', {'service_request': service_request}, status=403)
 
-    # Tasdiqlash mablag'ni ustaga chiqaradi — shuning uchun telefon SMS bilan tasdiqlangan bo'lishi shart
+    # Havolani usta ham biladi — faqat telefonini SMS bilan tasdiqlagan mijoz baholaydi va tasdiqlaydi
     needs_confirm = service_request.status == ServiceRequest.STATUS_COMPLETED
-    if needs_confirm and not otp.is_verified(request, service_request.phone):
-        return render(request, 'masters/review_verify.html', {'order': service_request}, status=403)
+    if not otp.is_verified(request, service_request.phone):
+        return render(request, 'masters/review_verify.html', {'order': service_request, 'needs_confirm': needs_confirm}, status=403)
 
     form = ReviewForm(request.POST or None, initial={'author_name': service_request.name})
     if request.method == 'POST' and form.is_valid():
